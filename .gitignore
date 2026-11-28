@@ -1,0 +1,26 @@
+# Dependencies
+node_modules/
+
+# Logs & temp
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+lerna-debug.log*
+
+# Environment & local scripts
+.env
+.env.local
+.env.*.local
+check-repo.mjs
+
+# Editor
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# OS
+Thumbs.db
+.DS_Store

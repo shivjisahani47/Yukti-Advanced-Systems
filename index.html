@@ -1,0 +1,1966 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#0B1221" />
+  <meta name="description" content="Yukti Advanced Systems — Premier Indian defense startup headquartered in Mumbai, Maharashtra. Engineering next-generation unmanned aerial platforms, edge-AI targeting, and directed-energy counter-UAS solutions." />
+  <link rel="icon" type="image/jpeg" href="Yukti.jpg" />
+  <title>Yukti Advanced Systems | Indigenous Defense & Aerospace Technologies</title>
+
+  <!-- Google Fonts: Space Grotesk & Rajdhani (Headings) and Inter (Body) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Rajdhani:wght@500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', '-apple-system', 'BlinkMacSystemFont', 'sans-serif'],
+            tech: ['Space Grotesk', 'Rajdhani', 'sans-serif'],
+          },
+          colors: {
+            stealth: {
+              950: '#070D18',
+              900: '#0B1221',
+              850: '#0F172A',
+              800: '#162032',
+              700: '#1E2B42',
+            },
+            tactical: {
+              orange: '#FF4D00',
+              amber: '#FF5722',
+            }
+          }
+        }
+      }
+    };
+  </script>
+
+  <!-- React 18 & Babel Standalone for Universal Zero-Build & Vite Compatibility -->
+  <script src="https://unpkg.com/react@18/umd/react.production.min.js" crossorigin></script>
+  <script src="https://unpkg.com/react-dom@18/umd/react-dom.production.min.js" crossorigin></script>
+  <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+
+  <style>
+    :root {
+      --bg-primary: #0B1221;
+      --bg-surface: #162032;
+      --border-metallic: #2A3950;
+      --accent-orange: #FF4D00;
+    }
+    html {
+      scroll-behavior: smooth;
+      background-color: #0B1221;
+      color: #F8FAFC;
+    }
+    body {
+      background-color: #0B1221;
+      color: #94A3B8;
+      overflow-x: hidden;
+    }
+    .font-tech {
+      font-family: 'Space Grotesk', 'Rajdhani', -apple-system, sans-serif;
+      letter-spacing: 0.05em;
+    }
+    .bg-tech-grid {
+      background-image: 
+        linear-gradient(to right, rgba(42, 57, 80, 0.22) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(42, 57, 80, 0.22) 1px, transparent 1px);
+      background-size: 44px 44px;
+    }
+    .bg-radial-vignette {
+      background: radial-gradient(circle at center, transparent 35%, rgba(11, 18, 33, 0.85) 85%, #0B1221 100%);
+    }
+    ::-webkit-scrollbar { width: 8px; height: 8px; }
+    ::-webkit-scrollbar-track { background: #0B1221; }
+    ::-webkit-scrollbar-thumb { background: #2A3950; border-radius: 4px; }
+    ::-webkit-scrollbar-thumb:hover { background: #FF4D00; }
+  </style>
+</head>
+<body class="bg-[#0B1221] text-[#F8FAFC] selection:bg-[#FF4D00] selection:text-[#0B1221]">
+  <div id="root">
+    <!-- Server-Side / Pre-Hydration Visual Shell -->
+    <div style="min-height: 100vh; display: flex; align-items: center; justify-content: center; background: #0B1221; color: #94A3B8; font-family: sans-serif; text-align: center;">
+      <div>
+        <div style="font-family: 'Space Grotesk', sans-serif; font-size: 24px; color: #F8FAFC; letter-spacing: 0.2em; font-weight: bold; margin-bottom: 8px;">
+          YUKTI ADVANCED SYSTEMS
+        </div>
+        <div style="color: #FF4D00; font-family: monospace; font-size: 13px; letter-spacing: 0.15em;">
+          INITIALIZING TACTICAL DEFENSE PLATFORM...
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Primary React Application Script -->
+  <script type="text/babel">
+    const { useState, useEffect, useRef } = React;
+
+    // --- ICONS ---
+    const IconShield = ({ className = "w-5 h-5" }) => (
+      <svg className={className} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+        <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
+      </svg>
+    );
+
+    const IconZap = ({ className = "w-5 h-5" }) => (
+      <svg className={className} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+        <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2" />
+      </svg>
+    );
+
+    const IconCrosshair = ({ className = "w-5 h-5" }) => (
+      <svg className={className} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+        <circle cx="12" cy="12" r="10" />
+        <line x1="22" y1="12" x2="18" y2="12" />
+        <line x1="6" y1="12" x2="2" y2="12" />
+        <line x1="12" y1="6" x2="12" y2="2" />
+        <line x1="12" y1="22" x2="12" y2="18" />
+      </svg>
+    );
+
+    const IconPlane = ({ className = "w-5 h-5" }) => (
+      <svg className={className} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+        <path d="M17.8 19.2 16 11l3.5-3.5C21 6 21.5 4 21 3c-1-.5-3 0-4.5 1.5L13 8 4.8 6.2c-.5-.1-.9.1-1.1.5l-.3.5c-.2.5-.1 1 .3 1.3L9 12l-2 3H4l-1 1 3 2 2 3 1-1v-3l3-2 3.5 5.3c.3.4.8.5 1.3.3l.5-.2c.4-.3.6-.7.5-1.2z" />
+      </svg>
+    );
+
+    const IconCpu = ({ className = "w-5 h-5" }) => (
+      <svg className={className} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+        <rect x="4" y="4" width="16" height="16" rx="2" />
+        <rect x="9" y="9" width="6" height="6" />
+        <line x1="9" y1="1" x2="9" y2="4" />
+        <line x1="15" y1="1" x2="15" y2="4" />
+        <line x1="9" y1="20" x2="9" y2="23" />
+        <line x1="15" y1="20" x2="15" y2="23" />
+        <line x1="20" y1="9" x2="23" y2="9" />
+        <line x1="20" y1="14" x2="23" y2="14" />
+        <line x1="1" y1="9" x2="4" y2="9" />
+        <line x1="1" y1="14" x2="4" y2="14" />
+      </svg>
+    );
+
+    const IconRadio = ({ className = "w-5 h-5" }) => (
+      <svg className={className} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+        <circle cx="12" cy="12" r="2" />
+        <path d="M16.24 7.76a6 6 0 0 1 0 8.49m-8.48-.01a6 6 0 0 1 0-8.49m11.31-2.82a10 10 0 0 1 0 14.14m-14.14 0a10 10 0 0 1 0-14.14" />
+      </svg>
+    );
+
+    const IconEye = ({ className = "w-5 h-5" }) => (
+      <svg className={className} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+        <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z" />
+        <circle cx="12" cy="12" r="3" />
+      </svg>
+    );
+
+    const IconChevronRight = ({ className = "w-5 h-5" }) => (
+      <svg className={className} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+        <polyline points="9 18 15 12 9 6" />
+      </svg>
+    );
+
+    const IconMenu = ({ className = "w-6 h-6" }) => (
+      <svg className={className} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+        <line x1="3" y1="12" x2="21" y2="12" />
+        <line x1="3" y1="6" x2="21" y2="6" />
+        <line x1="3" y1="18" x2="21" y2="18" />
+      </svg>
+    );
+
+    const IconX = ({ className = "w-6 h-6" }) => (
+      <svg className={className} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+        <line x1="18" y1="6" x2="6" y2="18" />
+        <line x1="6" y1="6" x2="18" y2="18" />
+      </svg>
+    );
+
+    const IconPhone = ({ className = "w-5 h-5" }) => (
+      <svg className={className} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+        <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z" />
+      </svg>
+    );
+
+    const IconMail = ({ className = "w-5 h-5" }) => (
+      <svg className={className} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+        <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z" />
+        <polyline points="22,6 12,13 2,6" />
+      </svg>
+    );
+
+    const IconMapPin = ({ className = "w-5 h-5" }) => (
+      <svg className={className} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+        <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z" />
+        <circle cx="12" cy="10" r="3" />
+      </svg>
+    );
+
+    const IconCheckCircle = ({ className = "w-5 h-5" }) => (
+      <svg className={className} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+        <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14" />
+        <polyline points="22 4 12 14.01 9 11.01" />
+      </svg>
+    );
+
+    const IconLock = ({ className = "w-5 h-5" }) => (
+      <svg className={className} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+        <rect x="3" y="11" width="18" height="11" rx="2" ry="2" />
+        <path d="M7 11V7a5 5 0 0 1 10 0v4" />
+      </svg>
+    );
+
+    const IconArrowRight = ({ className = "w-5 h-5" }) => (
+      <svg className={className} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+        <line x1="5" y1="12" x2="19" y2="12" />
+        <polyline points="12 5 19 12 12 19" />
+      </svg>
+    );
+
+    const IconWind = ({ className = "w-5 h-5" }) => (
+      <svg className={className} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+        <path d="M9.59 4.59A2 2 0 1 1 11 8H2m10.59 11.41A2 2 0 1 0 14 16H2m15.73-8.27A2.5 2.5 0 1 1 19.5 12H2" />
+      </svg>
+    );
+
+    const IconShieldAlert = ({ className = "w-5 h-5" }) => (
+      <svg className={className} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+        <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
+        <line x1="12" y1="8" x2="12" y2="12" />
+        <line x1="12" y1="16" x2="12.01" y2="16" />
+      </svg>
+    );
+
+    const IconActivity = ({ className = "w-5 h-5" }) => (
+      <svg className={className} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+        <polyline points="22 12 18 12 15 21 9 3 6 12 2 12" />
+      </svg>
+    );
+
+    // --- DATA ---
+    const systemsData = [
+      {
+        id: "strike-uav",
+        title: "High-Speed Jet-Powered Strike UAV",
+        category: "Precision Strike",
+        tagline: "High-speed tactical platform engineered for precision strike operations.",
+        summary: "Advanced unmanned aerial platform designed for tactical interdiction, autonomous mission execution, and precision target engagement in contested operational environments.",
+        specs: [
+          { label: "Platform Type", value: "High-Speed Tactical Strike UAV" },
+          { label: "Mission Role", value: "Precision Strike & SEAD Operations" },
+          { label: "Guidance Architecture", value: "Autonomous GPS-Denied Navigation" },
+          { label: "Operational Envelope", value: "High-Subsonic Rapid Tactical Ingress" }
+        ],
+        highlights: [
+          "Autonomous Terminal Engagement",
+          "Low Observable Signature Fuselage",
+          "Contested Airspace Survivability",
+          "Electronic Warfare Resilience"
+        ],
+        missionRole: "Precision interdiction of high-value tactical positions, defense infrastructure neutralization, and deep tactical strike missions."
+      },
+      {
+        id: "hpm-cuas",
+        title: "High-Power Microwave (HPM) Counter-UAS System",
+        category: "Directed Energy / C-UAS",
+        tagline: "Speed-of-light swarm defeat with non-kinetic neutralization.",
+        summary: "Directed-energy air defense solution engineered to neutralize hostile drone swarms and aerial electronic systems through instantaneous, non-kinetic energy emission.",
+        specs: [
+          { label: "System Class", value: "Counter-UAS Directed Energy System" },
+          { label: "Target Engagement", value: "Instantaneous Swarm Neutralization" },
+          { label: "Coverage Arc", value: "Wide-Area Airspace Perimeter Defense" },
+          { label: "Deployment Options", value: "Mobile & Static Facility Shielding" }
+        ],
+        highlights: [
+          "Zero Ammunition Expenditure Per Interception",
+          "Effective Against Coordinated Drone Swarms",
+          "Directional Protective Area Denial",
+          "Rapid Cyclic Re-Engagement Capability"
+        ],
+        missionRole: "Perimeter air defense for forward operating bases, critical military infrastructure, naval formations, and border tactical corridors."
+      },
+      {
+        id: "loitering-munition",
+        title: "Long-Range Autonomous Loitering Munition",
+        category: "Autonomous Strike",
+        tagline: "Persistent tactical surveillance and precision engagement platform.",
+        summary: "Autonomous loitering system designed for persistent surveillance, real-time target recognition, and precision terminal engagement against moving or fortified tactical assets.",
+        specs: [
+          { label: "Platform Type", value: "Tactical Autonomous Loitering System" },
+          { label: "Operational Role", value: "Persistent ISR & Precision Strike" },
+          { label: "Targeting System", value: "Autonomous Optical Target Lock & Track" },
+          { label: "Deployment Profile", value: "Rapid-Launch Contested Frontlines" }
+        ],
+        highlights: [
+          "Extended Area Loiter & Reconnaissance",
+          "Operator-in-the-Loop Abort & Re-Engagement",
+          "Low Acoustic & Thermal Infrared Signature",
+          "Precision Terminal Guidance Architecture"
+        ],
+        missionRole: "Long-duration hunting and precision destruction of mobile artillery, air defense nodes, and logistics corridors in deeply contested operational zones."
+      },
+      {
+        id: "vtol-logistics",
+        title: "Heavy-Lift Hybrid VTOL Logistics Drone",
+        category: "Tactical Logistics",
+        tagline: "High-capacity autonomous resupply for extreme terrain and high-altitude deployments.",
+        summary: "Runway-independent hybrid vertical takeoff and landing platform engineered for heavy-payload transport, automated cargo delivery, and strategic resupply in rugged frontiers.",
+        specs: [
+          { label: "Architecture", value: "Runway-Independent Hybrid VTOL" },
+          { label: "Mission Role", value: "Autonomous Heavy-Payload Logistics" },
+          { label: "Terrain Rating", value: "High-Altitude & Extreme Cold Certified" },
+          { label: "Delivery Profile", value: "Precision Cargo Release & Winch Handling" }
+        ],
+        highlights: [
+          "Zero-Runway Vertical Takeoff & Landing",
+          "High-Altitude Operational Frontier Capability",
+          "Autonomous Waypoint & Resupply Mission Profile",
+          "Redundant Multi-Motor Safety Architecture"
+        ],
+        missionRole: "Mission-critical resupply of supplies, equipment, and sensors to remote high-altitude military posts without exposing personnel or manned aircraft to hostile fire."
+      },
+      {
+        id: "arit-module",
+        title: "Onboard AI Targeting Module (ARIT)",
+        category: "Defense AI / Avionics",
+        tagline: "Edge-computing autonomous intelligence and targeting for unmanned platforms.",
+        summary: "Ruggedized onboard edge-AI computing module enabling automated target detection, classification, and autonomous navigation for aerial systems operating in denied environments.",
+        specs: [
+          { label: "System Function", value: "Autonomous Target Recognition & Tracking" },
+          { label: "Platform Compatibility", value: "Modular UAV & Avionics Integration" },
+          { label: "Navigation Support", value: "GPS-Denied Visual Odometry Guidance" },
+          { label: "Hardware Profile", value: "Ruggedized Low-SWaP Airborne Unit" }
+        ],
+        highlights: [
+          "Sub-Second Onboard Neural Target Classification",
+          "Robust Anti-Spoofing & Denied-Environment Tracking",
+          "Standard Military Protocol Interoperability",
+          "Environmental & Vibration Ruggedization"
+        ],
+        missionRole: "Upgrades standard unmanned platforms into autonomous tactical agents capable of detecting camouflage, armored vehicles, and assets in electronic-warfare dense zones."
+      },
+      {
+        id: "agar-recce",
+        title: "AI-Enabled Gun Area Recce System (A-GAR-M)",
+        category: "ISR & Reconnaissance",
+        tagline: "Tactical area reconnaissance and automated target observation for forward units.",
+        summary: "Dedicated observation module delivering automated target recognition, impact assessment, and remote situational awareness for artillery and forward combat teams.",
+        specs: [
+          { label: "Primary Role", value: "Automated Gun Area Recce & Fall-of-Shot Observation" },
+          { label: "Optics Suite", value: "Day / Night Dual Electro-Optical Payload" },
+          { label: "Processing", value: "Real-Time Tactical Situational Analysis" },
+          { label: "Deployment Profile", value: "Mast-Mounted & Forward Scout Integration" }
+        ],
+        highlights: [
+          "Automated Fall-of-Shot Impact Assessment",
+          "Direct Tactical Integration with Command Units",
+          "Continuous Day / Night Perimeter Reconnaissance",
+          "Automated Vehicle & Target Classification"
+        ],
+        missionRole: "Empowers artillery commanders and forward observers with rapid target acquisition, laser-accurate targeting data, and immediate ballistic feedback without danger to personnel."
+      }
+    ];
+
+    const companyHighlights = [
+      {
+        stat: "100%",
+        label: "Indigenous Design",
+        desc: "Engineered from scratch in Mumbai, India in alignment with the Make-in-India defense initiative."
+      },
+      {
+        stat: "GPS-Denied",
+        label: "Autonomous Navigation",
+        desc: "Robust computer-vision odometry and sensor-fusion navigation immune to satellite jamming."
+      },
+      {
+        stat: "18,000 FT",
+        label: "High-Altitude Certified",
+        desc: "Tested for extreme cold, rarefied air, and violent turbulence in rugged high-altitude frontiers."
+      },
+      {
+        stat: "Edge-AI",
+        label: "Sub-Second Targeting",
+        desc: "Onboard neural processing providing instantaneous classification without remote cloud reliance."
+      }
+    ];
+
+    const capabilitiesData = [
+      {
+        icon: IconCpu,
+        code: "CAP-01",
+        title: "Edge-AI & Tactical Autonomy",
+        desc: "Ultra-low-latency neural inference embedded directly on UAV flight controllers for real-time target recognition, obstacle evasion, and multi-agent swarm collaboration without telemetry tether."
+      },
+      {
+        icon: IconRadio,
+        code: "CAP-02",
+        title: "Directed-Energy & RF Countermeasures",
+        desc: "Pulsed-power Marx generators and high-gain solid-state microwave emitters designed to instantly disable hostile drone swarms and unshielded RF avionics across high-threat air corridors."
+      },
+      {
+        icon: IconWind,
+        code: "CAP-03",
+        title: "Extreme-Altitude Aerodynamics",
+        desc: "Specialized hybrid propulsion and heavy-lift quadplane aerodynamics purpose-built for the extreme 18,000 ft Himalayan passes, ensuring mission-critical payload delivery where conventional platforms fail."
+      },
+      {
+        icon: IconShieldAlert,
+        code: "CAP-04",
+        title: "Anti-Radiation & EW Resilience",
+        desc: "SDR-guided RF tracking and anti-radiation seekers built to locate, track, and suppress enemy radar emitters and jamming nodes under severe electronic warfare environments."
+      }
+    ];
+
+    // --- RADAR CANVAS ---
+    const RadarCanvas = () => {
+      const canvasRef = useRef(null);
+
+      useEffect(() => {
+        const canvas = canvasRef.current;
+        if (!canvas) return;
+        const ctx = canvas.getContext('2d');
+        let animationFrameId;
+
+        let width = (canvas.width = canvas.parentElement.offsetWidth);
+        let height = (canvas.height = canvas.parentElement.offsetHeight);
+
+        const handleResize = () => {
+          if (!canvas || !canvas.parentElement) return;
+          width = canvas.width = canvas.parentElement.offsetWidth;
+          height = canvas.height = canvas.parentElement.offsetHeight;
+        };
+
+        window.addEventListener('resize', handleResize);
+
+        let angle = 0;
+        const targets = [
+          { r: 0.35, theta: 0.8, id: 'TGT-ALPHA [L-2]', type: 'hostile', ping: 0 },
+          { r: 0.65, theta: 2.4, id: 'SWARM-VEC [B-7]', type: 'hostile', ping: 0 },
+          { r: 0.22, theta: 4.1, id: 'YUKTI-UAV [OWN]', type: 'friendly', ping: 0 },
+          { r: 0.80, theta: 5.3, id: 'RECCE-04 [LINKED]', type: 'friendly', ping: 0 },
+          { r: 0.50, theta: 1.6, id: 'RADAR-EMITTER [SEAD]', type: 'target', ping: 0 },
+        ];
+
+        const render = () => {
+          ctx.clearRect(0, 0, width, height);
+
+          const cx = width / 2;
+          const cy = height / 2;
+          const maxRadius = Math.min(width, height) * 0.46;
+
+          // Grid
+          ctx.strokeStyle = 'rgba(30, 48, 77, 0.25)';
+          ctx.lineWidth = 1;
+          const gridSize = 40;
+          for (let x = 0; x < width; x += gridSize) {
+            ctx.beginPath();
+            ctx.moveTo(x, 0);
+            ctx.lineTo(x, height);
+            ctx.stroke();
+          }
+          for (let y = 0; y < height; y += gridSize) {
+            ctx.beginPath();
+            ctx.moveTo(0, y);
+            ctx.lineTo(width, y);
+            ctx.stroke();
+          }
+
+          // Rings
+          const ringSteps = [0.25, 0.5, 0.75, 1.0];
+          const ringLabels = ['10 KM', '25 KM', '50 KM', '100 KM'];
+          ringSteps.forEach((step, idx) => {
+            const r = maxRadius * step;
+            ctx.beginPath();
+            ctx.arc(cx, cy, r, 0, Math.PI * 2);
+            ctx.strokeStyle = idx === 3 ? 'rgba(255, 77, 0, 0.35)' : 'rgba(42, 60, 88, 0.45)';
+            ctx.lineWidth = idx === 3 ? 1.5 : 1;
+            ctx.stroke();
+
+            ctx.font = '10px "Space Grotesk", monospace';
+            ctx.fillStyle = 'rgba(148, 163, 184, 0.6)';
+            ctx.fillText(ringLabels[idx], cx + 6, cy - r + 12);
+          });
+
+          // Crosshairs
+          ctx.strokeStyle = 'rgba(42, 60, 88, 0.5)';
+          ctx.beginPath();
+          ctx.moveTo(cx - maxRadius - 20, cy);
+          ctx.lineTo(cx + maxRadius + 20, cy);
+          ctx.moveTo(cx, cy - maxRadius - 20);
+          ctx.lineTo(cx + maxRadius + 20, cy);
+          ctx.stroke();
+
+          // Cardinals
+          ctx.fillStyle = 'rgba(255, 77, 0, 0.8)';
+          ctx.font = '11px "Space Grotesk", monospace';
+          ctx.textAlign = 'center';
+          ctx.fillText('000° [N]', cx, cy - maxRadius - 8);
+          ctx.fillText('090° [E]', cx + maxRadius + 28, cy + 4);
+          ctx.fillText('180° [S]', cx, cy + maxRadius + 18);
+          ctx.fillText('270° [W]', cx - maxRadius - 28, cy + 4);
+
+          // Sweep Cone
+          const sweepAngle = 0.35;
+          const gradient = ctx.createRadialGradient(cx, cy, 0, cx, cy, maxRadius);
+          gradient.addColorStop(0, 'rgba(255, 77, 0, 0.15)');
+          gradient.addColorStop(1, 'rgba(255, 77, 0, 0.01)');
+
+          ctx.save();
+          ctx.beginPath();
+          ctx.moveTo(cx, cy);
+          ctx.arc(cx, cy, maxRadius, angle - sweepAngle, angle);
+          ctx.closePath();
+          ctx.fillStyle = gradient;
+          ctx.fill();
+
+          // Beam line
+          ctx.beginPath();
+          ctx.moveTo(cx, cy);
+          ctx.lineTo(cx + Math.cos(angle) * maxRadius, cy + Math.sin(angle) * maxRadius);
+          ctx.strokeStyle = 'rgba(255, 100, 30, 0.85)';
+          ctx.lineWidth = 2;
+          ctx.shadowColor = '#FF4D00';
+          ctx.shadowBlur = 12;
+          ctx.stroke();
+          ctx.restore();
+
+          // Blips
+          targets.forEach((tgt) => {
+            const tx = cx + Math.cos(tgt.theta) * (maxRadius * tgt.r);
+            const ty = cy + Math.sin(tgt.theta) * (maxRadius * tgt.r);
+
+            const angleDiff = (angle - tgt.theta + Math.PI * 2) % (Math.PI * 2);
+            if (angleDiff < 0.1) {
+              tgt.ping = 1.0;
+            } else {
+              tgt.ping = Math.max(0.15, tgt.ping - 0.008);
+            }
+
+            ctx.save();
+            ctx.beginPath();
+            const isHostile = tgt.type === 'hostile';
+            const isTarget = tgt.type === 'target';
+            const color = isHostile ? 'rgba(239, 68, 68,' : isTarget ? 'rgba(245, 158, 11,' : 'rgba(16, 185, 129,';
+            
+            ctx.fillStyle = `${color} ${tgt.ping})`;
+            ctx.arc(tx, ty, isHostile ? 4 : 3.5, 0, Math.PI * 2);
+            ctx.fill();
+
+            if (tgt.ping > 0.4) {
+              ctx.beginPath();
+              ctx.arc(tx, ty, (1 - tgt.ping) * 24 + 4, 0, Math.PI * 2);
+              ctx.strokeStyle = `${color} ${tgt.ping * 0.7})`;
+              ctx.lineWidth = 1;
+              ctx.stroke();
+            }
+
+            ctx.font = '9px "Space Grotesk", monospace';
+            ctx.fillStyle = `${color} ${Math.max(0.4, tgt.ping)})`;
+            ctx.textAlign = 'left';
+            ctx.fillText(tgt.id, tx + 8, ty - 4);
+            ctx.restore();
+          });
+
+          angle = (angle + 0.02) % (Math.PI * 2);
+          animationFrameId = requestAnimationFrame(render);
+        };
+
+        render();
+
+        return () => {
+          cancelAnimationFrame(animationFrameId);
+          window.removeEventListener('resize', handleResize);
+        };
+      }, []);
+
+      return (
+        <div className="absolute inset-0 pointer-events-none overflow-hidden select-none">
+          <canvas ref={canvasRef} className="w-full h-full opacity-70" />
+          <div className="absolute inset-0 bg-radial-vignette pointer-events-none" />
+        </div>
+      );
+    };
+
+    // --- SYSTEM MODAL ---
+    const SystemModal = ({ system, onClose, onEnquireSystem }) => {
+      useEffect(() => {
+        const handleKeyDown = (e) => {
+          if (e.key === 'Escape') onClose();
+        };
+        document.body.style.overflow = 'hidden';
+        window.addEventListener('keydown', handleKeyDown);
+        return () => {
+          document.body.style.overflow = 'auto';
+          window.removeEventListener('keydown', handleKeyDown);
+        };
+      }, [onClose]);
+
+      if (!system) return null;
+
+      const handleEnquire = () => {
+        onEnquireSystem(system.title);
+        onClose();
+      };
+
+      return (
+        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 sm:p-6 overflow-y-auto">
+          <div className="fixed inset-0 bg-[#0B1221]/80 backdrop-blur-md transition-opacity" onClick={onClose} />
+          <div className="relative z-10 w-full max-w-4xl bg-[#162032] border border-[#2A3950] rounded-xl shadow-[0_0_50px_rgba(0,0,0,0.8)] overflow-hidden my-8 max-h-[90vh] flex flex-col">
+            
+            <div className="px-6 py-4 bg-[#0B1221] border-b border-[#2A3950] flex items-center justify-between">
+              <div className="flex items-center gap-3">
+                <span className="w-2 h-2 rounded-full bg-[#FF4D00] animate-pulse" />
+                <span className="text-xs font-mono uppercase tracking-widest text-[#FF4D00]">
+                  TECHNICAL DOSSIER // {system.category}
+                </span>
+              </div>
+              <button
+                onClick={onClose}
+                className="p-1.5 rounded bg-[#162032] border border-[#2A3950] text-[#94A3B8] hover:text-white hover:border-[#FF4D00] transition-colors"
+                aria-label="Close modal"
+              >
+                <IconX className="w-5 h-5" />
+              </button>
+            </div>
+
+            <div className="p-6 sm:p-8 overflow-y-auto space-y-8 flex-1">
+              <div>
+                <div className="inline-block px-2.5 py-0.5 rounded bg-[#FF4D00]/15 text-[#FF4D00] border border-[#FF4D00]/30 text-xs font-mono uppercase tracking-wider mb-2">
+                  {system.category}
+                </div>
+                <h2 className="font-tech text-2xl sm:text-3xl font-extrabold uppercase text-white tracking-wide">
+                  {system.title}
+                </h2>
+                <p className="text-sm font-sans text-[#94A3B8] mt-1">
+                  {system.tagline}
+                </p>
+              </div>
+
+              <div className="bg-[#0B1221]/80 border border-[#2A3950] rounded-lg p-5">
+                <h3 className="font-tech text-sm font-bold uppercase tracking-wider text-[#FF4D00] mb-2 flex items-center gap-2">
+                  <IconShield className="w-4 h-4" />
+                  SYSTEM ARCHITECTURE OVERVIEW
+                </h3>
+                <p className="text-sm text-[#F8FAFC] leading-relaxed">
+                  {system.summary}
+                </p>
+              </div>
+
+              <div>
+                <h3 className="font-tech text-sm font-bold uppercase tracking-wider text-white mb-4 flex items-center gap-2">
+                  <IconCrosshair className="w-4 h-4 text-[#FF4D00]" />
+                  OPERATIONAL PROFILE
+                </h3>
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 mb-4">
+                  {system.specs.map((spec, idx) => (
+                    <div key={idx} className="bg-[#0B1221] border border-[#2A3950] rounded p-3 flex flex-col justify-between">
+                      <span className="text-[11px] font-mono uppercase text-[#94A3B8]">{spec.label}:</span>
+                      <span className="font-tech text-sm font-bold text-[#F8FAFC] mt-1">{spec.value}</span>
+                    </div>
+                  ))}
+                </div>
+                <div className="p-3 rounded bg-[#0B1221] border border-[#2A3950] text-[11px] font-mono text-[#94A3B8] text-center">
+                  DETAILED TECHNICAL SPECIFICATIONS AND TRIAL PARAMETERS ARE PROVIDED EXCLUSIVELY TO AUTHORIZED DEFENSE AGENCIES UNDER NDA.
+                </div>
+              </div>
+
+              <div>
+                <h3 className="font-tech text-sm font-bold uppercase tracking-wider text-white mb-3">
+                  TACTICAL ADVANTAGES
+                </h3>
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                  {system.highlights.map((item, idx) => (
+                    <div key={idx} className="flex items-center gap-2 text-xs text-[#94A3B8]">
+                      <IconCheckCircle className="w-4 h-4 text-[#FF4D00] shrink-0" />
+                      <span>{item}</span>
+                    </div>
+                  ))}
+                </div>
+              </div>
+
+              <div className="p-4 rounded bg-[#0B1221] border-l-4 border-[#FF4D00] text-xs text-[#94A3B8] leading-relaxed">
+                <strong className="text-white uppercase font-mono block mb-1">
+                  OPERATIONAL MISSION PROFILE:
+                </strong>
+                {system.missionRole}
+              </div>
+            </div>
+
+            <div className="px-6 py-4 bg-[#0B1221] border-t border-[#2A3950] flex flex-col sm:flex-row items-center justify-between gap-3">
+              <div className="text-xs font-mono text-[#94A3B8]">
+                DIRECT DEFENSE ENQUIRY // CONFIDENTIAL HANDLING
+              </div>
+              <div className="flex items-center gap-3 w-full sm:w-auto">
+                <button
+                  onClick={onClose}
+                  className="w-full sm:w-auto px-4 py-2.5 rounded bg-[#162032] border border-[#2A3950] text-xs font-tech font-bold uppercase text-[#94A3B8] hover:text-white hover:border-slate-500 transition-colors"
+                >
+                  Close
+                </button>
+                <button
+                  onClick={handleEnquire}
+                  className="w-full sm:w-auto px-6 py-2.5 rounded bg-[#FF4D00] hover:bg-[#FF5722] text-[#0B1221] hover:text-white text-xs font-tech font-bold uppercase tracking-wider transition-all duration-300 shadow-[0_0_15px_rgba(255,77,0,0.4)] flex items-center justify-center gap-2"
+                >
+                  <span>Enquire About This System</span>
+                  <IconChevronRight className="w-3.5 h-3.5" />
+                </button>
+              </div>
+            </div>
+
+          </div>
+        </div>
+      );
+    };
+
+    // --- MAIN APP COMPONENT ---
+    function App() {
+      const [scrolled, setScrolled] = useState(false);
+      const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+      const [activeSection, setActiveSection] = useState('home');
+      const [modalSystem, setModalSystem] = useState(null);
+      const [activeCategory, setActiveCategory] = useState('All');
+
+      // Contact form state
+      const [formData, setFormData] = useState({
+        fullName: '',
+        organization: '',
+        email: '',
+        phone: '',
+        systemInterest: 'General Enquiry / Partnership',
+        message: ''
+      });
+      const [errors, setErrors] = useState({});
+      const [submitted, setSubmitted] = useState(false);
+      const [refId, setRefId] = useState('');
+      const [isSubmitting, setIsSubmitting] = useState(false);
+      const [submitError, setSubmitError] = useState('');
+      const [highlightField, setHighlightField] = useState(false);
+
+      const formRef = useRef(null);
+
+      useEffect(() => {
+        const handleScroll = () => {
+          setScrolled(window.scrollY > 40);
+
+          const sections = ['home', 'about', 'systems', 'capabilities', 'contact'];
+          const scrollPos = window.scrollY + 200;
+          for (const section of sections) {
+            const el = document.getElementById(section);
+            if (el) {
+              const top = el.offsetTop;
+              const height = el.offsetHeight;
+              if (scrollPos >= top && scrollPos < top + height) {
+                setActiveSection(section);
+              }
+            }
+          }
+        };
+
+        window.addEventListener('scroll', handleScroll);
+        return () => window.removeEventListener('scroll', handleScroll);
+      }, []);
+
+      const scrollTo = (id) => {
+        setMobileMenuOpen(false);
+        const el = document.getElementById(id);
+        if (el) {
+          el.scrollIntoView({ behavior: 'smooth' });
+        }
+      };
+
+      const handleEnquireSystem = (systemTitle) => {
+        setFormData((prev) => ({
+          ...prev,
+          systemInterest: systemTitle
+        }));
+        setHighlightField(true);
+        scrollTo('contact');
+        setTimeout(() => setHighlightField(false), 2500);
+      };
+
+      const handleContactChange = (e) => {
+        const { name, value } = e.target;
+        setFormData((prev) => ({ ...prev, [name]: value }));
+        if (errors[name]) {
+          setErrors((prev) => ({ ...prev, [name]: '' }));
+        }
+      };
+
+      const handleContactSubmit = async (e) => {
+        e.preventDefault();
+        const errs = {};
+        if (!formData.fullName.trim()) errs.fullName = 'Full Name is required';
+        if (!formData.email.trim()) {
+          errs.email = 'Official Email Address is required';
+        } else if (!/\S+@\S+\.\S+/.test(formData.email)) {
+          errs.email = 'Please provide a valid email address';
+        }
+        if (!formData.message.trim()) {
+          errs.message = 'Please specify your requirements or enquiry brief';
+        }
+        setErrors(errs);
+
+        if (Object.keys(errs).length === 0) {
+          setIsSubmitting(true);
+          setSubmitError('');
+          const generatedId = `YAS-${new Date().getFullYear()}-${Math.floor(1000 + Math.random() * 9000)}`;
+
+          try {
+            const SUPABASE_URL = 'https://heklvieggdhiyjngtrio.supabase.co';
+            const SUPABASE_ANON_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Imhla2x2aWVnZ2RoaXlqbmd0cmlvIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTU2ODkxMjcsImV4cCI6MjExMTI2NTEyN30.5MmX0Bh_7GINnilFnDsDI71WYagtB2qFtQvzOJE1GVA';
+
+            const response = await fetch(`${SUPABASE_URL}/rest/v1/enquiries`, {
+              method: 'POST',
+              headers: {
+                'apikey': SUPABASE_ANON_KEY,
+                'Authorization': `Bearer ${SUPABASE_ANON_KEY}`,
+                'Content-Type': 'application/json',
+                'Prefer': 'return=minimal'
+              },
+              body: JSON.stringify({
+                ref_id: generatedId,
+                full_name: formData.fullName.trim(),
+                organization: formData.organization.trim() || null,
+                email: formData.email.trim(),
+                phone: formData.phone.trim() || null,
+                system_interest: formData.systemInterest,
+                message: formData.message.trim()
+              })
+            });
+
+            if (!response.ok) {
+              const errorText = await response.text();
+              console.error('Supabase submission error:', errorText);
+              throw new Error('Defense server communication error. Please try again or contact us directly.');
+            }
+
+            setRefId(generatedId);
+            setSubmitted(true);
+          } catch (err) {
+            console.error('Enquiry dispatch error:', err);
+            setSubmitError(err.message || 'Transmission failed. Please check network connection.');
+          } finally {
+            setIsSubmitting(false);
+          }
+        }
+      };
+
+      const handleResetForm = () => {
+        setFormData({
+          fullName: '',
+          organization: '',
+          email: '',
+          phone: '',
+          systemInterest: 'General Enquiry / Partnership',
+          message: ''
+        });
+        setErrors({});
+        setSubmitError('');
+        setSubmitted(false);
+      };
+
+      const navLinks = [
+        { label: 'Home', id: 'home' },
+        { label: 'About', id: 'about' },
+        { label: 'Systems', id: 'systems' },
+        { label: 'Capabilities', id: 'capabilities' },
+        { label: 'Contact', id: 'contact' },
+      ];
+
+      const categories = [
+        'All',
+        'Precision Strike',
+        'Directed Energy / C-UAS',
+        'Autonomous Strike',
+        'Tactical Logistics',
+        'Defense AI / Avionics',
+        'ISR & Reconnaissance'
+      ];
+
+      const filteredSystems =
+        activeCategory === 'All'
+          ? systemsData
+          : systemsData.filter((s) => s.category === activeCategory);
+
+      return (
+        <div className="min-h-screen bg-[#0B1221] text-[#F8FAFC]">
+          
+          {/* ========================================================
+              A. STICKY NAVIGATION BAR
+          ======================================================== */}
+          <header
+            className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
+              scrolled
+                ? 'bg-[#0B1221]/95 backdrop-blur-md border-b border-[#2A3950]/80 shadow-2xl py-3'
+                : 'bg-[#0B1221]/80 backdrop-blur-sm border-b border-[#2A3950]/40 py-4'
+            }`}
+          >
+            <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+              <div className="flex items-center justify-between">
+                
+                {/* Logo & Brand Identity */}
+                <a
+                  href="#home"
+                  onClick={(e) => { e.preventDefault(); scrollTo('home'); }}
+                  className="flex items-center gap-3.5 group text-left"
+                >
+                  <div className="relative">
+                    <div className="w-11 h-11 sm:w-12 sm:h-12 rounded bg-[#162032] border border-[#FF4D00]/60 p-1 flex items-center justify-center overflow-hidden transition-all duration-300 group-hover:border-[#FF4D00] group-hover:shadow-[0_0_15px_rgba(255,77,0,0.5)]">
+                      <img
+                        src="Yukti.jpg"
+                        alt="Yukti Advanced Systems Logo"
+                        className="w-full h-full object-contain"
+                      />
+                    </div>
+                    <span className="absolute -bottom-1 -right-1 w-2.5 h-2.5 bg-[#FF4D00] rounded-full border-2 border-[#0B1221] animate-pulse" />
+                  </div>
+
+                  <div className="flex flex-col">
+                    <span className="font-tech text-base sm:text-lg font-bold tracking-[0.14em] uppercase text-[#F8FAFC] group-hover:text-white transition-colors">
+                      YUKTI ADVANCED SYSTEMS
+                    </span>
+                    <span className="text-[10px] sm:text-[11px] font-mono tracking-[0.18em] uppercase text-[#FF4D00] font-semibold">
+                      INDIAN DEFENSE &amp; AEROSPACE INNOVATION
+                    </span>
+                  </div>
+                </a>
+
+                {/* Desktop Nav Links */}
+                <nav className="hidden lg:flex items-center gap-8">
+                  {navLinks.map((link) => {
+                    const isActive = activeSection === link.id;
+                    return (
+                      <a
+                        key={link.id}
+                        href={`#${link.id}`}
+                        onClick={(e) => { e.preventDefault(); scrollTo(link.id); }}
+                        className={`text-xs font-tech uppercase tracking-[0.14em] font-semibold transition-all duration-200 relative py-1.5 ${
+                          isActive
+                            ? 'text-[#FF4D00]'
+                            : 'text-[#94A3B8] hover:text-[#F8FAFC]'
+                        }`}
+                      >
+                        {link.label}
+                        {isActive && (
+                          <span className="absolute bottom-0 left-0 right-0 h-[2px] bg-gradient-to-r from-[#FF4D00] via-[#FF7549] to-transparent shadow-[0_0_8px_#FF4D00]" />
+                        )}
+                      </a>
+                    );
+                  })}
+                </nav>
+
+                {/* Desktop CTA */}
+                <div className="hidden sm:flex items-center gap-4">
+                  <div className="hidden xl:flex items-center gap-2 px-2.5 py-1 rounded bg-[#162032]/80 border border-[#2A3950] text-[11px] font-mono text-[#94A3B8]">
+                    <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-ping" />
+                    <span>HQ: MUMBAI [IND]</span>
+                  </div>
+
+                  <button
+                    onClick={() => scrollTo('contact')}
+                    className="text-xs font-tech font-bold uppercase tracking-[0.16em] px-5 py-2.5 rounded bg-[#FF4D00] hover:bg-[#FF5722] text-[#0B1221] hover:text-white transition-all duration-300 shadow-[0_0_20px_rgba(255,77,0,0.35)] hover:shadow-[0_0_30px_rgba(255,77,0,0.6)] flex items-center gap-2"
+                  >
+                    <span>Enquire Now</span>
+                    <IconChevronRight className="w-3.5 h-3.5" />
+                  </button>
+                </div>
+
+                {/* Mobile Menu Button */}
+                <div className="lg:hidden flex items-center gap-2">
+                  <button
+                    onClick={() => scrollTo('contact')}
+                    className="sm:hidden text-[11px] font-tech font-bold uppercase tracking-wider px-3 py-1.5 rounded bg-[#FF4D00] text-[#0B1221]"
+                  >
+                    Enquire
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
+                    className="p-2 rounded bg-[#162032] border border-[#2A3950] text-[#F8FAFC] hover:text-[#FF4D00] transition-colors"
+                    aria-label="Toggle navigation menu"
+                  >
+                    {mobileMenuOpen ? <IconX className="w-6 h-6" /> : <IconMenu className="w-6 h-6" />}
+                  </button>
+                </div>
+
+              </div>
+            </div>
+
+            {/* Mobile Drawer */}
+            {mobileMenuOpen && (
+              <div className="lg:hidden bg-[#0B1221]/98 border-b border-[#2A3950] backdrop-blur-xl px-5 pt-4 pb-6 transition-all duration-300">
+                <div className="flex flex-col space-y-3">
+                  {navLinks.map((link) => {
+                    const isActive = activeSection === link.id;
+                    return (
+                      <a
+                        key={link.id}
+                        href={`#${link.id}`}
+                        onClick={(e) => { e.preventDefault(); scrollTo(link.id); }}
+                        className={`flex items-center justify-between text-sm font-tech font-semibold uppercase tracking-[0.14em] py-2.5 px-3 rounded transition-colors ${
+                          isActive
+                            ? 'bg-[#162032] text-[#FF4D00] border-l-2 border-[#FF4D00]'
+                            : 'text-[#94A3B8] hover:bg-[#162032]/60 hover:text-white'
+                        }`}
+                      >
+                        <span>{link.label}</span>
+                        <IconChevronRight className="w-4 h-4 opacity-50" />
+                      </a>
+                    );
+                  })}
+                  <div className="pt-3 border-t border-[#2A3950] flex flex-col gap-3">
+                    <div className="flex items-center justify-between text-xs font-mono text-[#94A3B8] px-3">
+                      <span>HEADQUARTERS</span>
+                      <span className="text-[#F8FAFC]">MUMBAI, MAHARASHTRA</span>
+                    </div>
+                    <button
+                      onClick={() => scrollTo('contact')}
+                      className="w-full text-center py-3 rounded bg-[#FF4D00] text-[#0B1221] font-tech font-bold uppercase tracking-[0.16em] shadow-[0_0_15px_rgba(255,77,0,0.4)]"
+                    >
+                      Enquire Now
+                    </button>
+                  </div>
+                </div>
+              </div>
+            )}
+          </header>
+
+          {/* ========================================================
+              B. HERO SECTION
+          ======================================================== */}
+          <section
+            id="home"
+            className="relative min-h-screen flex items-center justify-center pt-28 pb-16 overflow-hidden bg-gradient-to-b from-[#0B1221] via-[#0F172A] to-[#0B1221]"
+          >
+            <RadarCanvas />
+            <div className="absolute inset-0 bg-tech-grid opacity-30 pointer-events-none" />
+            <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_center,rgba(255,77,0,0.06)_0%,rgba(11,18,33,0.85)_65%,#0B1221_100%)] pointer-events-none" />
+
+            <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center flex flex-col items-center">
+              
+              {/* Tactical Status Pill */}
+              <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#162032]/90 border border-[#2A3950] text-xs font-mono text-[#94A3B8] mb-8 backdrop-blur-md shadow-lg">
+                <span className="w-2 h-2 rounded-full bg-[#FF4D00] animate-pulse" />
+                <span className="text-[#FF4D00] font-bold">TACTICAL DEFENSE PROTOCOL</span>
+                <span className="text-[#2A3950]">|</span>
+                <span>MUMBAI R&amp;D COMMAND</span>
+              </div>
+
+              {/* Main Headline */}
+              <h1 className="font-tech text-4xl sm:text-6xl md:text-7xl lg:text-8xl font-black uppercase tracking-[0.04em] text-[#F8FAFC] leading-[1.05] max-w-5xl mb-4">
+                NEXT-GENERATION<br />
+                DEFENSE<br />
+                TECHNOLOGIES
+              </h1>
+
+              {/* Tagline */}
+              <div className="font-mono text-xs sm:text-sm md:text-base font-semibold tracking-[0.25em] uppercase text-[#94A3B8] mb-6">
+                LIMITLESS REACH. LETHAL PRECISION.
+              </div>
+
+              {/* Subheadline */}
+              <p className="text-base sm:text-lg md:text-xl font-normal text-[#94A3B8] max-w-3xl leading-relaxed mb-10 font-sans">
+                Engineering next-generation unmanned aerial platforms, edge-AI targeting, and directed-energy counter-UAS solutions from Mumbai, India.
+              </p>
+
+              {/* Dual CTA Buttons */}
+              <div className="flex flex-col sm:flex-row items-center justify-center gap-4 w-full sm:w-auto mb-16">
+                <button
+                  onClick={() => scrollTo('systems')}
+                  className="w-full sm:w-auto px-8 py-4 rounded bg-[#FF4D00] hover:bg-[#FF5722] text-[#0B1221] hover:text-white font-tech font-bold text-sm uppercase tracking-[0.16em] transition-all duration-300 shadow-[0_0_25px_rgba(255,77,0,0.4)] hover:shadow-[0_0_40px_rgba(255,77,0,0.7)] flex items-center justify-center gap-3 group"
+                >
+                  <span>Explore Our Systems</span>
+                  <IconArrowRight className="w-4 h-4 transition-transform group-hover:translate-x-1" />
+                </button>
+
+                <button
+                  onClick={() => handleEnquireSystem('General Enquiry / Partnership')}
+                  className="w-full sm:w-auto px-8 py-4 rounded bg-[#162032]/80 hover:bg-[#162032] border border-[#2A3950] hover:border-[#FF4D00]/60 text-[#F8FAFC] font-tech font-bold text-sm uppercase tracking-[0.16em] transition-all duration-300 backdrop-blur-sm flex items-center justify-center gap-3 group"
+                >
+                  <IconShield className="w-4 h-4 text-[#FF4D00] transition-transform group-hover:scale-110" />
+                  <span>Request a Briefing</span>
+                </button>
+              </div>
+
+              {/* Ticker Badges */}
+              <div className="w-full max-w-5xl grid grid-cols-2 sm:grid-cols-4 gap-3 sm:gap-4 pt-6 border-t border-[#2A3950]/60">
+                <div className="bg-[#162032]/60 border border-[#2A3950]/80 rounded p-3 text-left backdrop-blur-sm">
+                  <div className="flex items-center justify-between text-[10px] font-mono text-[#94A3B8] mb-1">
+                    <span>PLATFORMS</span>
+                    <IconPlane className="w-3.5 h-3.5 text-[#FF4D00]" />
+                  </div>
+                  <div className="font-tech text-sm sm:text-base font-bold text-[#F8FAFC]">AUTONOMOUS STRIKE &amp; ISR</div>
+                  <div className="text-[10px] text-emerald-400 font-mono mt-0.5">HIGH-SUBSONIC CAPABLE</div>
+                </div>
+
+                <div className="bg-[#162032]/60 border border-[#2A3950]/80 rounded p-3 text-left backdrop-blur-sm">
+                  <div className="flex items-center justify-between text-[10px] font-mono text-[#94A3B8] mb-1">
+                    <span>COUNTER-UAS</span>
+                    <IconZap className="w-3.5 h-3.5 text-[#FF4D00]" />
+                  </div>
+                  <div className="font-tech text-sm sm:text-base font-bold text-[#F8FAFC]">DIRECTED-ENERGY DEFENSE</div>
+                  <div className="text-[10px] text-emerald-400 font-mono mt-0.5">SWARM NEUTRALIZATION</div>
+                </div>
+
+                <div className="bg-[#162032]/60 border border-[#2A3950]/80 rounded p-3 text-left backdrop-blur-sm">
+                  <div className="flex items-center justify-between text-[10px] font-mono text-[#94A3B8] mb-1">
+                    <span>AUTONOMY</span>
+                    <IconCrosshair className="w-3.5 h-3.5 text-[#FF4D00]" />
+                  </div>
+                  <div className="font-tech text-sm sm:text-base font-bold text-[#F8FAFC]">GPS-DENIED EDGE AI</div>
+                  <div className="text-[10px] text-emerald-400 font-mono mt-0.5">SECURE AVIONICS SYNC</div>
+                </div>
+
+                <div className="bg-[#162032]/60 border border-[#2A3950]/80 rounded p-3 text-left backdrop-blur-sm">
+                  <div className="flex items-center justify-between text-[10px] font-mono text-[#94A3B8] mb-1">
+                    <span>LOGISTICS</span>
+                    <IconShield className="w-3.5 h-3.5 text-[#FF4D00]" />
+                  </div>
+                  <div className="font-tech text-sm sm:text-base font-bold text-[#F8FAFC]">EXTREME-ALTITUDE VTOL</div>
+                  <div className="text-[10px] text-emerald-400 font-mono mt-0.5">STRATEGIC RESUPPLY</div>
+                </div>
+              </div>
+
+            </div>
+          </section>
+
+          {/* ========================================================
+              C. ABOUT SECTION
+          ======================================================== */}
+          <section
+            id="about"
+            className="relative py-28 bg-[#0B1221] text-[#F8FAFC] border-t border-b border-[#2A3950]/60 overflow-hidden"
+          >
+            <div className="absolute top-1/2 left-0 -translate-y-1/2 w-96 h-96 bg-[#FF4D00]/5 rounded-full blur-[120px] pointer-events-none" />
+
+            <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+              
+              <div className="text-center max-w-3xl mx-auto mb-20">
+                <div className="inline-flex items-center gap-2 px-3 py-1 rounded bg-[#162032] border border-[#2A3950] text-[#FF4D00] text-xs font-mono font-bold uppercase tracking-widest mb-4">
+                  <span className="w-1.5 h-1.5 rounded-full bg-[#FF4D00]" />
+                  MISSION ARCHITECTURE &amp; INDIGENOUS R&amp;D
+                </div>
+                <h2 className="font-tech text-3xl sm:text-4xl md:text-5xl font-extrabold uppercase tracking-tight text-white mb-6">
+                  ENGINEERING DECISIVE <span className="text-[#FF4D00]">ASYMMETRY</span>
+                </h2>
+                <p className="text-base sm:text-lg text-[#94A3B8] leading-relaxed">
+                  Headquartered in Mumbai, Maharashtra, Yukti Advanced Systems is pioneering indigenous defense technologies engineered to protect sovereign borders, counter aerial swarm incursions, and ensure mission superiority across heavily contested electromagnetic operational theaters.
+                </p>
+              </div>
+
+              {/* 2-Column Overview */}
+              <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center mb-20">
+                <div className="lg:col-span-5 relative">
+                  <div className="relative mx-auto max-w-md bg-[#162032]/90 border border-[#2A3950] rounded-xl p-8 backdrop-blur-md shadow-2xl overflow-hidden group hover:border-[#FF4D00]/50 transition-all duration-500">
+                    <div className="absolute top-2 left-2 w-3 h-3 border-t-2 border-l-2 border-[#FF4D00]" />
+                    <div className="absolute top-2 right-2 w-3 h-3 border-t-2 border-r-2 border-[#FF4D00]" />
+                    <div className="absolute bottom-2 left-2 w-3 h-3 border-b-2 border-l-2 border-[#FF4D00]" />
+                    <div className="absolute bottom-2 right-2 w-3 h-3 border-b-2 border-r-2 border-[#FF4D00]" />
+
+                    <div className="relative z-10 flex flex-col items-center text-center">
+                      <div className="relative w-48 h-48 sm:w-56 sm:h-56 rounded-lg bg-[#0B1221] border border-[#2A3950] p-4 flex items-center justify-center mb-6 shadow-inner group-hover:shadow-[0_0_25px_rgba(255,77,0,0.3)] transition-all duration-300">
+                        <img
+                          src="Yukti.jpg"
+                          alt="Yukti Advanced Systems Brand Emblem"
+                          className="w-full h-full object-contain"
+                        />
+                      </div>
+
+                      <div className="font-tech text-xl font-bold uppercase tracking-[0.18em] text-white">
+                        YUKTI ADVANCED SYSTEMS
+                      </div>
+                      <div className="text-xs font-mono text-[#FF4D00] tracking-widest mt-1">
+                        MUMBAI, MAHARASHTRA // INDIA
+                      </div>
+                      <p className="text-xs font-mono text-[#94A3B8] mt-3">
+                        DEFENSE AEROSPACE &bull; DIRECTED ENERGY &bull; TACTICAL AI
+                      </p>
+                    </div>
+
+                    <div className="mt-6 pt-4 border-t border-[#2A3950] flex items-center justify-between text-[10px] font-mono text-[#94A3B8]">
+                      <span>INSPECTION: VERIFIED</span>
+                      <span className="text-emerald-400">R&amp;D STATUS: ACTIVE</span>
+                    </div>
+                  </div>
+                </div>
+
+                <div className="lg:col-span-7 flex flex-col justify-center space-y-6">
+                  <div className="bg-[#162032]/80 border border-[#2A3950] rounded-lg p-6 hover:border-[#FF4D00]/40 transition-all">
+                    <div className="flex items-start gap-4">
+                      <div className="p-3 rounded bg-[#0B1221] border border-[#FF4D00]/40 text-[#FF4D00] shrink-0">
+                        <IconShield className="w-6 h-6" />
+                      </div>
+                      <div>
+                        <h3 className="font-tech text-lg font-bold uppercase text-white tracking-wide mb-2">
+                          Indigenous Aerospace &amp; Autonomous Warfare
+                        </h3>
+                        <p className="text-sm text-[#94A3B8] leading-relaxed">
+                          Designed and manufactured in Mumbai, our unmanned platforms integrate swept-wing high-speed turbojets, delta-wing loitering munitions, and hybrid quadplanes engineered to operate seamlessly without reliance on foreign supply chains.
+                        </p>
+                      </div>
+                    </div>
+                  </div>
+
+                  <div className="bg-[#162032]/80 border border-[#2A3950] rounded-lg p-6 hover:border-[#FF4D00]/40 transition-all">
+                    <div className="flex items-start gap-4">
+                      <div className="p-3 rounded bg-[#0B1221] border border-[#FF4D00]/40 text-[#FF4D00] shrink-0">
+                        <IconActivity className="w-6 h-6" />
+                      </div>
+                      <div>
+                        <h3 className="font-tech text-lg font-bold uppercase text-white tracking-wide mb-2">
+                          Directed-Energy &amp; Non-Kinetic Counter-UAS
+                        </h3>
+                        <p className="text-sm text-[#94A3B8] leading-relaxed">
+                          Our pulsed-power Marx generators and high-power microwave systems provide instantaneous, speed-of-light neutralization against hostile drone swarms and unshielded electronics—delivering absolute area denial at zero kinetic ammunition expenditure.
+                        </p>
+                      </div>
+                    </div>
+                  </div>
+
+                  <div className="bg-[#162032]/80 border border-[#2A3950] rounded-lg p-6 hover:border-[#FF4D00]/40 transition-all">
+                    <div className="flex items-start gap-4">
+                      <div className="p-3 rounded bg-[#0B1221] border border-[#FF4D00]/40 text-[#FF4D00] shrink-0">
+                        <IconCpu className="w-6 h-6" />
+                      </div>
+                      <div>
+                        <h3 className="font-tech text-lg font-bold uppercase text-white tracking-wide mb-2">
+                          Sub-Second Edge-AI &amp; GPS-Denied Navigation
+                        </h3>
+                        <p className="text-sm text-[#94A3B8] leading-relaxed">
+                          By embedding neural accelerators directly on our avionics stack via ROS and MAVLink protocols, our platforms execute autonomous optical recognition, real-time target identification, and visual odometry in severely satellite-jammed combat environments.
+                        </p>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              {/* Stat Badges */}
+              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+                {companyHighlights.map((item, index) => (
+                  <div
+                    key={index}
+                    className="bg-[#162032] border border-[#2A3950] rounded-lg p-6 relative overflow-hidden group hover:border-[#FF4D00]/60 hover:shadow-[0_0_20px_rgba(255,77,0,0.15)] transition-all duration-300"
+                  >
+                    <div className="font-tech text-3xl sm:text-4xl font-extrabold text-[#FF4D00] mb-2 tracking-wide">
+                      {item.stat}
+                    </div>
+                    <div className="font-tech text-sm font-bold uppercase text-white tracking-wider mb-2">
+                      {item.label}
+                    </div>
+                    <p className="text-xs text-[#94A3B8] leading-relaxed font-sans">
+                      {item.desc}
+                    </p>
+                  </div>
+                ))}
+              </div>
+
+            </div>
+          </section>
+
+          {/* ========================================================
+              D. CORE SYSTEMS SHOWCASE (INTERACTIVE CARD GRID)
+          ======================================================== */}
+          <section
+            id="systems"
+            className="relative py-28 bg-[#0F172A] text-[#F8FAFC] overflow-hidden"
+          >
+            <div className="absolute inset-0 bg-tech-grid opacity-20 pointer-events-none" />
+            <div className="absolute top-0 right-1/4 w-96 h-96 bg-[#FF4D00]/5 rounded-full blur-[140px] pointer-events-none" />
+
+            <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+              
+              <div className="text-center max-w-3xl mx-auto mb-14">
+                <div className="inline-flex items-center gap-2 px-3 py-1 rounded bg-[#162032] border border-[#2A3950] text-[#FF4D00] text-xs font-mono font-bold uppercase tracking-widest mb-4">
+                  <span className="w-1.5 h-1.5 rounded-full bg-[#FF4D00]" />
+                  MISSION HARDWARE &amp; TACTICAL PLATFORMS
+                </div>
+                <h2 className="font-tech text-3xl sm:text-4xl md:text-5xl font-extrabold uppercase tracking-tight text-white mb-6">
+                  CORE DEFENSE <span className="text-[#FF4D00]">SYSTEMS</span>
+                </h2>
+                <p className="text-base sm:text-lg text-[#94A3B8] leading-relaxed">
+                  High-subsonic strike drones, pulsed-power microwave counter-swarm weapons, and edge-AI avionics built for non-linear, multi-domain defense superiority.
+                </p>
+              </div>
+
+              {/* Category Filter Tabs */}
+              <div className="flex items-center justify-start sm:justify-center gap-2 overflow-x-auto pb-4 mb-12 scrollbar-none">
+                {categories.map((cat) => {
+                  const isSelected = activeCategory === cat;
+                  const count =
+                    cat === 'All'
+                      ? systemsData.length
+                      : systemsData.filter((s) => s.category === cat).length;
+
+                  return (
+                    <button
+                      key={cat}
+                      onClick={() => setActiveCategory(cat)}
+                      className={`text-xs font-tech font-bold uppercase tracking-wider px-4 py-2 rounded-lg border whitespace-nowrap transition-all duration-200 flex items-center gap-2 ${
+                        isSelected
+                          ? 'bg-[#FF4D00] text-[#0B1221] border-[#FF4D00] shadow-[0_0_15px_rgba(255,77,0,0.35)]'
+                          : 'bg-[#162032]/80 text-[#94A3B8] border-[#2A3950] hover:text-white hover:border-slate-500'
+                      }`}
+                    >
+                      <span>{cat}</span>
+                      <span className={`text-[10px] font-mono px-1.5 py-0.2 rounded ${
+                        isSelected ? 'bg-[#0B1221]/20 text-[#0B1221]' : 'bg-[#0B1221] text-[#94A3B8]'
+                      }`}>
+                        {count}
+                      </span>
+                    </button>
+                  );
+                })}
+              </div>
+
+              {/* 2- or 3-Column Systems Grid */}
+              <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                {filteredSystems.map((system, idx) => (
+                  <div
+                    key={system.id}
+                    className="group relative bg-[#162032] border border-[#2A3950] rounded-xl overflow-hidden flex flex-col justify-between transition-all duration-300 hover:border-[#FF4D00]/70 hover:shadow-[0_10px_35px_rgba(255,77,0,0.18)] hover:-translate-y-1 p-6 sm:p-7"
+                  >
+                    <div className="absolute top-0 left-0 right-0 h-[2px] bg-gradient-to-r from-transparent via-[#FF4D00] to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 z-10" />
+
+                    <div className="absolute top-2 right-2 w-2.5 h-2.5 border-t border-r border-[#2A3950] group-hover:border-[#FF4D00]/70 transition-colors" />
+                    <div className="absolute bottom-2 left-2 w-2.5 h-2.5 border-b border-l border-[#2A3950] group-hover:border-[#FF4D00]/70 transition-colors" />
+
+                    <div>
+                      {/* Top Bar: Category Pill & System Code */}
+                      <div className="flex items-center justify-between gap-2 mb-4 pb-3 border-b border-[#2A3950]/80">
+                        <span className="px-3 py-1 rounded bg-[#0B1221] border border-[#FF4D00]/40 text-[#FF4D00] text-[11px] font-mono uppercase font-bold tracking-wider shadow-sm">
+                          {system.category}
+                        </span>
+                        <div className="flex items-center gap-2">
+                          <span className="text-[11px] font-mono text-[#94A3B8]/80 tracking-widest">
+                            SYS-0{idx + 1}
+                          </span>
+                          <button
+                            onClick={() => setModalSystem(system)}
+                            className="p-1 rounded bg-[#0B1221] border border-[#2A3950] text-[#94A3B8] hover:text-white hover:border-[#FF4D00] transition-colors"
+                            title="Inspect Technical Dossier"
+                          >
+                            <IconEye className="w-3.5 h-3.5" />
+                          </button>
+                        </div>
+                      </div>
+
+                      {/* Title & Tagline */}
+                      <h3 className="font-tech text-xl sm:text-2xl font-bold uppercase text-[#F8FAFC] group-hover:text-white transition-colors tracking-wide leading-snug mb-2">
+                        {system.title}
+                      </h3>
+
+                      {system.tagline && (
+                        <p className="text-xs font-mono text-[#FF4D00] mb-4 tracking-normal">
+                          {system.tagline}
+                        </p>
+                      )}
+
+                      {/* Summary */}
+                      <p className="text-xs sm:text-sm text-[#94A3B8] leading-relaxed mb-6 font-sans">
+                        {system.summary}
+                      </p>
+
+                      {/* Key Spec Bullets */}
+                      <div className="bg-[#0B1221]/70 border border-[#2A3950] rounded-lg p-3.5 space-y-2 mb-5">
+                        <div className="text-[10px] font-mono uppercase tracking-widest text-[#FF4D00] mb-1 font-bold">
+                          OPERATIONAL PROFILE
+                        </div>
+                        {system.specs.slice(0, 4).map((spec, sIdx) => (
+                          <div key={sIdx} className="flex items-center justify-between text-xs font-mono">
+                            <span className="text-[#94A3B8] uppercase text-[11px]">{spec.label}:</span>
+                            <span className="text-[#F8FAFC] font-semibold text-right truncate max-w-[60%]">
+                              {spec.value}
+                            </span>
+                          </div>
+                        ))}
+                      </div>
+
+                      {/* Tactical Highlights */}
+                      {system.highlights && system.highlights.length > 0 && (
+                        <div className="space-y-1.5 mb-6">
+                          {system.highlights.slice(0, 2).map((item, hIdx) => (
+                            <div key={hIdx} className="flex items-start gap-2 text-xs text-[#94A3B8]">
+                              <IconCheckCircle className="w-3.5 h-3.5 text-[#FF4D00] shrink-0 mt-0.5" />
+                              <span>{item}</span>
+                            </div>
+                          ))}
+                        </div>
+                      )}
+                    </div>
+
+                    {/* Card Actions */}
+                    <div className="pt-4 flex items-center justify-between gap-3 border-t border-[#2A3950]/60">
+                      <button
+                        onClick={() => setModalSystem(system)}
+                        className="text-xs font-tech font-bold uppercase tracking-wider text-[#94A3B8] hover:text-white flex items-center gap-1.5 transition-colors"
+                      >
+                        <span>View Specs</span>
+                      </button>
+
+                      <button
+                        onClick={() => handleEnquireSystem(system.title)}
+                        className="text-xs font-tech font-bold uppercase tracking-[0.12em] px-4 py-2 rounded bg-[#FF4D00]/15 hover:bg-[#FF4D00] text-[#FF4D00] hover:text-[#0B1221] border border-[#FF4D00]/50 hover:border-[#FF4D00] transition-all duration-300 flex items-center gap-1.5 group/btn font-semibold shadow-sm"
+                      >
+                        <span>Enquire About This System</span>
+                        <IconArrowRight className="w-3.5 h-3.5 transition-transform group-hover/btn:translate-x-1" />
+                      </button>
+                    </div>
+
+                  </div>
+                ))}
+              </div>
+
+              {/* Bottom Notice */}
+              <div className="mt-14 p-4 rounded-lg bg-[#162032]/60 border border-[#2A3950] text-center max-w-2xl mx-auto backdrop-blur-sm">
+                <p className="text-xs font-mono text-[#94A3B8]">
+                  <span className="text-[#FF4D00] font-bold">NOTE //</span> Custom defense configurations, payload integration, and classified technical demonstrations are available upon formal verification of defense agency credentials.
+                </p>
+              </div>
+
+            </div>
+          </section>
+
+          {/* ========================================================
+              CAPABILITIES SECTION
+          ======================================================== */}
+          <section
+            id="capabilities"
+            className="relative py-28 bg-[#0B1221] text-[#F8FAFC] border-t border-b border-[#2A3950]/60 overflow-hidden"
+          >
+            <div className="absolute inset-0 bg-tech-grid opacity-20 pointer-events-none" />
+            <div className="absolute bottom-0 left-1/3 w-96 h-96 bg-[#FF4D00]/5 rounded-full blur-[160px] pointer-events-none" />
+
+            <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+              
+              <div className="text-center max-w-3xl mx-auto mb-20">
+                <div className="inline-flex items-center gap-2 px-3 py-1 rounded bg-[#162032] border border-[#2A3950] text-[#FF4D00] text-xs font-mono font-bold uppercase tracking-widest mb-4">
+                  <span className="w-1.5 h-1.5 rounded-full bg-[#FF4D00]" />
+                  DEFENSE R&amp;D ARCHITECTURE &amp; DISCIPLINES
+                </div>
+                <h2 className="font-tech text-3xl sm:text-4xl md:text-5xl font-extrabold uppercase tracking-tight text-white mb-6">
+                  CORE DEFENSE <span className="text-[#FF4D00]">CAPABILITIES</span>
+                </h2>
+                <p className="text-base sm:text-lg text-[#94A3B8] leading-relaxed">
+                  From embedded hardware and edge neural inference to high-voltage pulsed power and high-altitude composite aerodynamics, our engineering stack is built for sovereign defense autonomy.
+                </p>
+              </div>
+
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-8 mb-16">
+                {capabilitiesData.map((cap, idx) => {
+                  const IconComp = cap.icon;
+                  return (
+                    <div
+                      key={idx}
+                      className="bg-[#162032] border border-[#2A3950] rounded-xl p-8 relative overflow-hidden group hover:border-[#FF4D00]/60 transition-all duration-300 hover:shadow-[0_10px_30px_rgba(255,77,0,0.12)]"
+                    >
+                      <div className="flex items-center justify-between mb-6">
+                        <div className="p-3 rounded-lg bg-[#0B1221] border border-[#2A3950] text-[#FF4D00] group-hover:border-[#FF4D00]/50 group-hover:shadow-[0_0_15px_rgba(255,77,0,0.3)] transition-all">
+                          <IconComp className="w-6 h-6" />
+                        </div>
+                        <span className="text-xs font-mono tracking-widest px-2.5 py-1 rounded bg-[#0B1221] border border-[#2A3950] text-[#94A3B8]">
+                          {cap.code}
+                        </span>
+                      </div>
+
+                      <h3 className="font-tech text-xl font-bold uppercase text-white tracking-wide mb-3 group-hover:text-[#FF4D00] transition-colors">
+                        {cap.title}
+                      </h3>
+
+                      <p className="text-sm text-[#94A3B8] leading-relaxed font-sans mb-6">
+                        {cap.desc}
+                      </p>
+
+                      <div className="pt-4 border-t border-[#2A3950] flex items-center text-xs font-mono text-[#94A3B8]">
+                        <span>SYSTEM READINESS: TRL 6-7</span>
+                      </div>
+                    </div>
+                  );
+                })}
+              </div>
+
+              <div className="bg-gradient-to-r from-[#162032] via-[#1A263C] to-[#162032] border border-[#2A3950] rounded-xl p-8 sm:p-10 flex flex-col md:flex-row items-center justify-between gap-6 shadow-xl">
+                <div className="max-w-2xl text-center md:text-left">
+                  <div className="text-xs font-mono text-[#FF4D00] uppercase tracking-wider mb-2">
+                    JOINT DEVELOPMENT &bull; TRIALS &bull; DEFENSE PARTNERSHIPS
+                  </div>
+                  <h3 className="font-tech text-2xl font-bold uppercase text-white tracking-wide">
+                    Accelerating Indian Defense Modernization
+                  </h3>
+                  <p className="text-sm text-[#94A3B8] mt-2">
+                    We collaborate with defense research laboratories, procurement agencies, armed forces trial units, and aerospace tier-1 integrators.
+                  </p>
+                </div>
+
+                <button
+                  onClick={() => handleEnquireSystem('General Enquiry / Partnership')}
+                  className="px-6 py-3.5 rounded bg-[#FF4D00] hover:bg-[#FF5722] text-[#0B1221] hover:text-white font-tech font-bold text-xs uppercase tracking-[0.16em] transition-all duration-300 shadow-[0_0_20px_rgba(255,77,0,0.35)] flex items-center gap-2 shrink-0"
+                >
+                  <span>Partner With Yukti</span>
+                  <IconArrowRight className="w-4 h-4" />
+                </button>
+              </div>
+
+            </div>
+          </section>
+
+          {/* ========================================================
+              E. CONTACT & ENQUIRY SECTION
+          ======================================================== */}
+          <section
+            id="contact"
+            ref={formRef}
+            className="relative py-28 bg-[#0F172A] text-[#F8FAFC] overflow-hidden"
+          >
+            <div className="absolute inset-0 bg-tech-grid opacity-20 pointer-events-none" />
+            <div className="absolute top-1/3 right-10 w-96 h-96 bg-[#FF4D00]/5 rounded-full blur-[140px] pointer-events-none" />
+
+            <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+              
+              <div className="text-center max-w-3xl mx-auto mb-16">
+                <div className="inline-flex items-center gap-2 px-3 py-1 rounded bg-[#162032] border border-[#2A3950] text-[#FF4D00] text-xs font-mono font-bold uppercase tracking-widest mb-4">
+                  <span className="w-1.5 h-1.5 rounded-full bg-[#FF4D00]" />
+                  PROCUREMENT &bull; R&amp;D &bull; TECHNICAL BRIEFINGS
+                </div>
+                <h2 className="font-tech text-3xl sm:text-4xl md:text-5xl font-extrabold uppercase tracking-tight text-white mb-6">
+                  INITIATE <span className="text-[#FF4D00]">TACTICAL ENQUIRY</span>
+                </h2>
+                <p className="text-base sm:text-lg text-[#94A3B8] leading-relaxed">
+                  Connect with the Yukti Advanced Systems engineering team in Mumbai for confidential product specifications, platform integration, field trials, or defense agency procurement discussions.
+                </p>
+              </div>
+
+              <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
+                
+                {/* Left Column: Company Details */}
+                <div className="lg:col-span-5 space-y-6">
+                  <div className="bg-[#162032] border border-[#2A3950] rounded-xl p-8 backdrop-blur-md">
+                    <h3 className="font-tech text-xl font-bold uppercase text-white tracking-wide mb-6 flex items-center gap-2">
+                      <IconShield className="w-5 h-5 text-[#FF4D00]" />
+                      HEADQUARTERS &amp; CONTACT
+                    </h3>
+
+                    <div className="space-y-6">
+                      <div className="flex items-start gap-4">
+                        <div className="p-2.5 rounded bg-[#0B1221] border border-[#2A3950] text-[#FF4D00] shrink-0 mt-1">
+                          <IconMapPin className="w-5 h-5" />
+                        </div>
+                        <div>
+                          <span className="text-xs font-mono uppercase text-[#94A3B8] block">
+                            Operations &amp; R&amp;D Center
+                          </span>
+                          <strong className="text-sm font-tech text-white block mt-0.5">
+                            Mumbai, Maharashtra, India
+                          </strong>
+                          <span className="text-xs text-[#94A3B8] font-mono mt-0.5 block">
+                            Autonomous Systems &amp; Avionics Lab
+                          </span>
+                        </div>
+                      </div>
+
+                      <div className="flex items-start gap-4">
+                        <div className="p-2.5 rounded bg-[#0B1221] border border-[#2A3950] text-[#FF4D00] shrink-0 mt-1">
+                          <IconPhone className="w-5 h-5" />
+                        </div>
+                        <div>
+                          <span className="text-xs font-mono uppercase text-[#94A3B8] block">
+                            Direct Tactical Line
+                          </span>
+                          <a
+                            href="tel:+919619751705"
+                            className="text-base font-tech font-bold text-[#F8FAFC] hover:text-[#FF4D00] transition-colors mt-0.5 block"
+                          >
+                            +91 9619751705
+                          </a>
+                          <span className="text-xs font-mono text-emerald-400 mt-0.5 block">
+                            Mon – Sat: 09:00 – 18:00 IST (9:00 AM – 6:00 PM)
+                          </span>
+                        </div>
+                      </div>
+
+                      <div className="flex items-start gap-4">
+                        <div className="p-2.5 rounded bg-[#0B1221] border border-[#2A3950] text-[#FF4D00] shrink-0 mt-1">
+                          <IconMail className="w-5 h-5" />
+                        </div>
+                        <div>
+                          <span className="text-xs font-mono uppercase text-[#94A3B8] block">
+                            Official Defense Communications
+                          </span>
+                          <a
+                            href="mailto:info@yuktiadvancedsystems.com"
+                            className="text-sm font-mono text-[#FF4D00] hover:underline mt-0.5 block break-all"
+                          >
+                            info@yuktiadvancedsystems.com
+                          </a>
+                          <span className="text-xs font-mono text-[#94A3B8] mt-0.5 block">
+                            Encrypted Inquiries Handled Discreetly
+                          </span>
+                        </div>
+                      </div>
+                    </div>
+
+                    <div className="mt-8 pt-6 border-t border-[#2A3950] flex items-center gap-3 text-xs font-mono text-[#94A3B8]">
+                      <IconLock className="w-4 h-4 text-[#FF4D00] shrink-0" />
+                      <span>NDA &amp; DEFENSE COMPLIANCE PROTOCOLS OBSERVED</span>
+                    </div>
+                  </div>
+
+                  <div className="bg-[#162032]/60 border border-[#2A3950] rounded-xl p-6">
+                    <h4 className="font-tech text-sm font-bold uppercase text-white tracking-wider mb-2">
+                      Defense Contractor Engagement
+                    </h4>
+                    <p className="text-xs text-[#94A3B8] leading-relaxed">
+                      Yukti Advanced Systems maintains active engagement channels for DRDO, Indian Armed Forces, Ministry of Defence (MoD) iDEX/Make-II initiatives, and accredited defense procurement consortia.
+                    </p>
+                  </div>
+                </div>
+
+                {/* Right Column: Interactive Enquiry Form */}
+                <div className="lg:col-span-7">
+                  <div className="bg-[#162032] border border-[#2A3950] rounded-xl p-8 backdrop-blur-md relative">
+                    
+                    {submitted ? (
+                      <div className="text-center py-8 space-y-6">
+                        <div className="w-16 h-16 rounded-full bg-[#FF4D00]/20 border border-[#FF4D00] text-[#FF4D00] flex items-center justify-center mx-auto shadow-[0_0_30px_rgba(255,77,0,0.5)]">
+                          <IconCheckCircle className="w-8 h-8" />
+                        </div>
+
+                        <div className="space-y-2">
+                          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-500/10 border border-emerald-500/30 text-emerald-400 text-xs font-mono">
+                            <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+                            <span>TRANSMISSION RECORDED IN SUPABASE DATABASE</span>
+                          </div>
+                          <h3 className="font-tech text-2xl sm:text-3xl font-bold uppercase text-white">
+                            Enquiry Logged Under Ref: {refId}
+                          </h3>
+                        </div>
+
+                        <p className="text-sm text-[#94A3B8] max-w-md mx-auto leading-relaxed">
+                          Thank you, <strong className="text-white">{formData.fullName}</strong>. Your enquiry regarding <span className="text-[#FF4D00]">{formData.systemInterest}</span> has been securely stored in our cloud defense repository and dispatched to engineering command in Mumbai. A technical representative will review your brief within 24 operational hours.
+                        </p>
+
+                        <div className="p-4 rounded-lg bg-[#0B1221] border border-[#2A3950] max-w-md mx-auto text-left text-xs font-mono space-y-1.5 text-[#94A3B8]">
+                          <div><strong>AGENCY:</strong> {formData.organization || 'Direct Contact'}</div>
+                          <div><strong>EMAIL:</strong> {formData.email}</div>
+                          <div><strong>SYSTEM:</strong> {formData.systemInterest}</div>
+                          <div><strong>DATABASE SYNC:</strong> <span className="text-emerald-400 font-semibold">SYNCHRONIZED (SUPABASE CLOUD)</span></div>
+                          <div><strong>TIMESTAMP:</strong> {new Date().toLocaleString()}</div>
+                        </div>
+
+                        <button
+                          onClick={handleResetForm}
+                          className="px-6 py-3 rounded bg-[#FF4D00] hover:bg-[#FF5722] text-[#0B1221] hover:text-white font-tech font-bold text-xs uppercase tracking-wider transition-colors shadow-lg"
+                        >
+                          Submit Another Enquiry
+                        </button>
+                      </div>
+                    ) : (
+                      <form onSubmit={handleContactSubmit} noValidate className="space-y-5">
+                        <div className="flex items-center justify-between pb-4 border-b border-[#2A3950]">
+                          <span className="font-tech text-base font-bold uppercase tracking-wider text-white">
+                            DEFENSE ENQUIRY FORM
+                          </span>
+                          <span className="text-[11px] font-mono text-[#94A3B8]">
+                            * Required Fields
+                          </span>
+                        </div>
+
+                        {submitError && (
+                          <div className="p-3.5 rounded bg-red-950/40 border border-red-500/50 text-red-300 text-xs font-mono flex items-start gap-2.5">
+                            <span className="text-red-400 font-bold shrink-0">[ALERT]</span>
+                            <span>{submitError}</span>
+                          </div>
+                        )}
+
+                        <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
+                          <div>
+                            <label htmlFor="fullName" className="block text-xs font-mono uppercase tracking-wider text-[#94A3B8] mb-1.5">
+                              Full Name *
+                            </label>
+                            <input
+                              type="text"
+                              id="fullName"
+                              name="fullName"
+                              value={formData.fullName}
+                              onChange={handleContactChange}
+                              placeholder="e.g. Maj. General / Dr. / R. Sharma"
+                              className={`w-full bg-[#0B1221] border rounded px-4 py-3 text-sm text-white placeholder-slate-600 focus:outline-none focus:border-[#FF4D00] transition-colors ${
+                                errors.fullName ? 'border-red-500' : 'border-[#2A3950]'
+                              }`}
+                            />
+                            {errors.fullName && (
+                              <p className="text-[11px] font-mono text-red-400 mt-1">{errors.fullName}</p>
+                            )}
+                          </div>
+
+                          <div>
+                            <label htmlFor="organization" className="block text-xs font-mono uppercase tracking-wider text-[#94A3B8] mb-1.5">
+                              Organization / Agency
+                            </label>
+                            <input
+                              type="text"
+                              id="organization"
+                              name="organization"
+                              value={formData.organization}
+                              onChange={handleContactChange}
+                              placeholder="e.g. Armed Forces / DRDO / Consortia"
+                              className="w-full bg-[#0B1221] border border-[#2A3950] rounded px-4 py-3 text-sm text-white placeholder-slate-600 focus:outline-none focus:border-[#FF4D00] transition-colors"
+                            />
+                          </div>
+                        </div>
+
+                        <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
+                          <div>
+                            <label htmlFor="email" className="block text-xs font-mono uppercase tracking-wider text-[#94A3B8] mb-1.5">
+                              Official Email Address *
+                            </label>
+                            <input
+                              type="email"
+                              id="email"
+                              name="email"
+                              value={formData.email}
+                              onChange={handleContactChange}
+                              placeholder="name@agency.gov.in / name@company.com"
+                              className={`w-full bg-[#0B1221] border rounded px-4 py-3 text-sm text-white placeholder-slate-600 focus:outline-none focus:border-[#FF4D00] transition-colors ${
+                                errors.email ? 'border-red-500' : 'border-[#2A3950]'
+                              }`}
+                            />
+                            {errors.email && (
+                              <p className="text-[11px] font-mono text-red-400 mt-1">{errors.email}</p>
+                            )}
+                          </div>
+
+                          <div>
+                            <label htmlFor="phone" className="block text-xs font-mono uppercase tracking-wider text-[#94A3B8] mb-1.5">
+                              Phone Number
+                            </label>
+                            <input
+                              type="tel"
+                              id="phone"
+                              name="phone"
+                              value={formData.phone}
+                              onChange={handleContactChange}
+                              placeholder="+91 XXXXX XXXXX"
+                              className="w-full bg-[#0B1221] border border-[#2A3950] rounded px-4 py-3 text-sm text-white placeholder-slate-600 focus:outline-none focus:border-[#FF4D00] transition-colors"
+                            />
+                          </div>
+                        </div>
+
+                        <div>
+                          <label htmlFor="systemInterest" className="block text-xs font-mono uppercase tracking-wider text-[#94A3B8] mb-1.5 flex items-center justify-between">
+                            <span>System / Technology of Interest</span>
+                            {highlightField && (
+                              <span className="text-xs text-[#FF4D00] font-mono animate-bounce">
+                                [PRE-SELECTED]
+                              </span>
+                            )}
+                          </label>
+                          <div className="relative">
+                            <select
+                              id="systemInterest"
+                              name="systemInterest"
+                              value={formData.systemInterest}
+                              onChange={handleContactChange}
+                              className={`w-full bg-[#0B1221] border rounded px-4 py-3 text-sm text-white appearance-none focus:outline-none focus:border-[#FF4D00] transition-all ${
+                                highlightField
+                                  ? 'border-[#FF4D00] shadow-[0_0_15px_rgba(255,77,0,0.5)]'
+                                  : 'border-[#2A3950]'
+                              }`}
+                            >
+                              <option value="General Enquiry / Partnership">General Enquiry / Partnership</option>
+                              {systemsData.map((s) => (
+                                <option key={s.id} value={s.title}>{s.title}</option>
+                              ))}
+                            </select>
+                            <div className="pointer-events-none absolute inset-y-0 right-0 flex items-center px-4 text-[#94A3B8]">
+                              <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <polyline points="6 9 12 15 18 9" />
+                              </svg>
+                            </div>
+                          </div>
+                        </div>
+
+                        <div>
+                          <label htmlFor="message" className="block text-xs font-mono uppercase tracking-wider text-[#94A3B8] mb-1.5">
+                            Message / Operational Requirements *
+                          </label>
+                          <textarea
+                            id="message"
+                            name="message"
+                            rows="4"
+                            value={formData.message}
+                            onChange={handleContactChange}
+                            placeholder="Please specify operational parameters, trial requirements, payload needs, or partnership interest..."
+                            className={`w-full bg-[#0B1221] border rounded px-4 py-3 text-sm text-white placeholder-slate-600 focus:outline-none focus:border-[#FF4D00] transition-colors resize-none ${
+                              errors.message ? 'border-red-500' : 'border-[#2A3950]'
+                            }`}
+                          />
+                          {errors.message && (
+                            <p className="text-[11px] font-mono text-red-400 mt-1">{errors.message}</p>
+                          )}
+                        </div>
+
+                        <button
+                          type="submit"
+                          disabled={isSubmitting}
+                          className={`w-full py-4 rounded bg-[#FF4D00] hover:bg-[#FF5722] text-[#0B1221] hover:text-white font-tech font-bold text-sm uppercase tracking-[0.16em] transition-all duration-300 shadow-[0_0_20px_rgba(255,77,0,0.35)] hover:shadow-[0_0_35px_rgba(255,77,0,0.6)] flex items-center justify-center gap-3 group ${
+                            isSubmitting ? 'opacity-75 cursor-wait' : ''
+                          }`}
+                        >
+                          {isSubmitting ? (
+                            <>
+                              <span className="w-4 h-4 border-2 border-[#0B1221] group-hover:border-white border-t-transparent rounded-full animate-spin"></span>
+                              <span>TRANSMITTING TO SECURE CLOUD...</span>
+                            </>
+                          ) : (
+                            <>
+                              <span>Submit Defense Enquiry</span>
+                              <IconArrowRight className="w-4 h-4 transition-transform group-hover:translate-x-1" />
+                            </>
+                          )}
+                        </button>
+
+                        <div className="text-center pt-2">
+                          <span className="text-[11px] font-mono text-[#94A3B8]/70">
+                            All communications are strictly protected under non-disclosure protocols.
+                          </span>
+                        </div>
+                      </form>
+                    )}
+
+                  </div>
+                </div>
+
+              </div>
+
+            </div>
+          </section>
+
+          {/* ========================================================
+              F. FOOTER
+          ======================================================== */}
+          <footer className="bg-[#080E1A] text-[#94A3B8] border-t border-[#2A3950] relative overflow-hidden">
+            <div className="absolute top-0 left-0 right-0 h-[1px] bg-gradient-to-r from-transparent via-[#FF4D00]/60 to-transparent" />
+
+            <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
+              <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-10 mb-12">
+                
+                {/* Brand & Mission Tagline */}
+                <div className="lg:col-span-5 space-y-4">
+                  <div className="flex items-center gap-3.5">
+                    <div className="w-12 h-12 rounded bg-[#162032] border border-[#FF4D00]/60 p-1 flex items-center justify-center overflow-hidden shadow-[0_0_15px_rgba(255,77,0,0.3)]">
+                      <img
+                        src="Yukti.jpg"
+                        alt="Yukti Advanced Systems Logo"
+                        className="w-full h-full object-contain"
+                      />
+                    </div>
+                    <div className="flex flex-col">
+                      <span className="font-tech text-lg font-bold tracking-[0.16em] uppercase text-white">
+                        YUKTI ADVANCED SYSTEMS
+                      </span>
+                      <span className="text-[10px] font-mono tracking-[0.22em] uppercase text-[#FF4D00]">
+                        INDIAN DEFENSE &amp; AEROSPACE INNOVATION
+                      </span>
+                    </div>
+                  </div>
+
+                  <p className="text-sm leading-relaxed text-[#94A3B8] max-w-md font-sans">
+                    Engineering sovereign autonomous warfare platforms, directed-energy microwave counter-UAS systems, and edge-AI avionics from Mumbai, India.
+                  </p>
+
+                  <div className="inline-flex items-center gap-2 px-3 py-1 rounded bg-[#162032] border border-[#2A3950] text-xs font-mono text-emerald-400">
+                    <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse" />
+                    <span>PROUDLY INDIGENOUS // MAKE IN INDIA</span>
+                  </div>
+                </div>
+
+                {/* Quick Navigation Links */}
+                <div className="lg:col-span-3 space-y-3">
+                  <h4 className="font-tech text-sm font-bold uppercase tracking-wider text-white">
+                    Navigation
+                  </h4>
+                  <ul className="space-y-2 text-xs font-tech uppercase tracking-wider">
+                    {['Home', 'About', 'Systems', 'Capabilities', 'Contact'].map((item) => (
+                      <li key={item}>
+                        <a
+                          href={`#${item.toLowerCase()}`}
+                          onClick={(e) => { e.preventDefault(); scrollTo(item.toLowerCase()); }}
+                          className="hover:text-[#FF4D00] transition-colors flex items-center gap-1.5"
+                        >
+                          <span className="text-[#FF4D00]">&rsaquo;</span>
+                          <span>{item}</span>
+                        </a>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+
+                {/* Mumbai HQ Contact Details */}
+                <div className="lg:col-span-4 space-y-3">
+                  <h4 className="font-tech text-sm font-bold uppercase tracking-wider text-white">
+                    Mumbai Headquarters
+                  </h4>
+                  <div className="space-y-2.5 text-xs font-mono">
+                    <div className="flex items-start gap-2.5">
+                      <IconMapPin className="w-4 h-4 text-[#FF4D00] shrink-0 mt-0.5" />
+                      <span>Mumbai, Maharashtra, India</span>
+                    </div>
+
+                    <div className="flex items-center gap-2.5">
+                      <IconPhone className="w-4 h-4 text-[#FF4D00] shrink-0" />
+                      <a href="tel:+919619751705" className="hover:text-white transition-colors">
+                        +91 9619751705
+                      </a>
+                    </div>
+
+                    <div className="flex items-center gap-2.5">
+                      <IconMail className="w-4 h-4 text-[#FF4D00] shrink-0" />
+                      <a href="mailto:info@yuktiadvancedsystems.com" className="hover:text-white transition-colors break-all">
+                        info@yuktiadvancedsystems.com
+                      </a>
+                    </div>
+
+                    <div className="pt-2 text-[11px] text-[#94A3B8]/80 font-mono">
+                      OPERATIONAL STATUS: ACTIVE // MUMBAI HQ
+                    </div>
+                  </div>
+                </div>
+
+              </div>
+
+              {/* Bottom Copyright */}
+              <div className="pt-8 border-t border-[#2A3950]/80 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs font-mono">
+                <div>
+                  &copy; 2026 Yukti Advanced Systems. All Rights Reserved.
+                </div>
+                <div className="text-[11px] text-[#94A3B8]/70 text-center sm:text-right">
+                  Sovereign Defense Technology &bull; Strategic Security Solutions
+                </div>
+              </div>
+
+            </div>
+          </footer>
+
+          {/* Technical Spec Inspection Modal */}
+          {modalSystem && (
+            <SystemModal
+              system={modalSystem}
+              onClose={() => setModalSystem(null)}
+              onEnquireSystem={handleEnquireSystem}
+            />
+          )}
+
+        </div>
+      );
+    }
+
+    // Mount Application
+    ReactDOM.createRoot(document.getElementById('root')).render(<App />);
+  </script>
+</body>
+</html>

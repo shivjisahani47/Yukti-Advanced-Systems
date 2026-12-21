@@ -4,6 +4,7 @@ import Hero from './components/Hero';
 import About from './components/About';
 import Systems from './components/Systems';
 import Capabilities from './components/Capabilities';
+import Leadership from './components/Leadership';
 import Contact from './components/Contact';
 import Footer from './components/Footer';
 import SystemModal from './components/SystemModal';
@@ -54,6 +55,9 @@ function App() {
 
         {/* Capabilities Section */}
         <Capabilities onEnquire={handleOpenGeneralEnquiry} />
+
+        {/* Leadership & Corporate Credentials Section */}
+        <Leadership />
 
         {/* Contact & Enquiry Section */}
         <Contact

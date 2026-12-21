@@ -68,7 +68,7 @@ const About = () => {
 
               {/* HUD Footer Status */}
               <div className="mt-6 pt-4 border-t border-[#2A3950] flex items-center justify-between text-[10px] font-mono text-[#94A3B8]">
-                <span>INSPECTION: VERIFIED</span>
+                <span>STATUS: INDIGENOUS R&amp;D</span>
                 <span className="text-emerald-400">R&amp;D STATUS: ACTIVE</span>
               </div>
             </div>

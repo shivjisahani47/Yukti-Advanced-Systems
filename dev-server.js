@@ -29,6 +29,14 @@ const server = http.createServer((req, res) => {
     reqPath = '/index.html';
   }
 
+  // Clean URL support for legal pages
+  const cleanReqPath = reqPath.replace(/\/+$/, '');
+  if (cleanReqPath === '/privacy-policy') {
+    reqPath = '/privacy-policy.html';
+  } else if (cleanReqPath === '/terms-of-use') {
+    reqPath = '/terms-of-use.html';
+  }
+
   // Priority search locations: workspace root, public/, src/
   let filePath = path.join(__dirname, reqPath);
   if (!fs.existsSync(filePath)) {

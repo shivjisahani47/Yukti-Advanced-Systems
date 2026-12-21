@@ -68,7 +68,7 @@ export const systemsData = [
     specs: [
       { label: "Architecture", value: "Runway-Independent Hybrid VTOL" },
       { label: "Mission Role", value: "Autonomous Heavy-Payload Logistics" },
-      { label: "Terrain Rating", value: "High-Altitude & Extreme Cold Certified" },
+      { label: "Target Terrain Rating", value: "High-Altitude & Extreme Cold Operations" },
       { label: "Delivery Profile", value: "Precision Cargo Release & Winch Handling" }
     ],
     highlights: [
@@ -133,9 +133,9 @@ export const companyHighlights = [
     desc: "Robust computer-vision odometry and sensor-fusion navigation immune to satellite jamming."
   },
   {
-    stat: "High-Altitude",
-    label: "Frontier Capable",
-    desc: "Engineered for extreme cold, rarefied air, and turbulence in rugged high-altitude frontiers."
+    stat: "18,000 FT",
+    label: "Target Envelope",
+    desc: "Engineered for extreme cold, rarefied air, and rugged high-altitude frontiers."
   },
   {
     stat: "Edge-AI",

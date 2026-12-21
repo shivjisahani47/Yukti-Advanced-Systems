@@ -16,7 +16,8 @@ const Contact = ({ selectedSystem = '', onClearSelectedSystem }) => {
     email: '',
     phone: '',
     systemInterest: 'General Enquiry / Partnership',
-    message: ''
+    message: '',
+    consent: false
   });
 
   const [errors, setErrors] = useState({});
@@ -36,7 +37,10 @@ const Contact = ({ selectedSystem = '', onClearSelectedSystem }) => {
     'Long-Range Autonomous Loitering Munition',
     'Heavy-Lift Hybrid VTOL Logistics Drone',
     'Onboard AI Targeting Module (ARIT)',
-    'AI-Enabled Gun Area Recce System (A-GAR-M)'
+    'AI-Enabled Gun Area Recce System (A-GAR-M)',
+    'Co-Development / Subsystem Partnership',
+    'Government / iDEX / Field Trials',
+    'Investor Relations'
   ];
 
   // Update selected system from parent prop
@@ -63,8 +67,11 @@ const Contact = ({ selectedSystem = '', onClearSelectedSystem }) => {
   }, [selectedSystem, onClearSelectedSystem]);
 
   const handleChange = (e) => {
-    const { name, value } = e.target;
-    setFormData((prev) => ({ ...prev, [name]: value }));
+    const { name, type, checked, value } = e.target;
+    setFormData((prev) => ({
+      ...prev,
+      [name]: type === 'checkbox' ? checked : value
+    }));
     if (errors[name]) {
       setErrors((prev) => ({ ...prev, [name]: '' }));
     }
@@ -80,6 +87,9 @@ const Contact = ({ selectedSystem = '', onClearSelectedSystem }) => {
     }
     if (!formData.message.trim()) {
       errs.message = 'Please specify your requirements or enquiry brief';
+    }
+    if (!formData.consent) {
+      errs.consent = 'Please confirm your DPDP consent before submitting this enquiry';
     }
     setErrors(errs);
     return Object.keys(errs).length === 0;
@@ -143,7 +153,8 @@ const Contact = ({ selectedSystem = '', onClearSelectedSystem }) => {
       email: '',
       phone: '',
       systemInterest: 'General Enquiry / Partnership',
-      message: ''
+      message: '',
+      consent: false
     });
     setErrors({});
     setSubmitError('');
@@ -484,6 +495,42 @@ const Contact = ({ selectedSystem = '', onClearSelectedSystem }) => {
                     )}
                   </div>
 
+                  {/* DPDP Act 2023 Consent Notice & Checkbox */}
+                  <div className={`p-4 rounded-lg bg-[#0B1221] border transition-colors ${
+                    errors.consent ? 'border-red-500' : 'border-[#2A3950]'
+                  }`}>
+                    <div className="text-[10px] font-mono uppercase tracking-widest text-[#FF4D00] font-bold mb-2">
+                      DPDP ACT, 2023 CONSENT NOTICE
+                    </div>
+                    <label htmlFor="dpdpConsent" className="flex items-start gap-3 cursor-pointer">
+                      <input
+                        type="checkbox"
+                        id="dpdpConsent"
+                        name="consent"
+                        checked={formData.consent}
+                        onChange={handleChange}
+                        required
+                        className="mt-1 h-4 w-4 shrink-0 rounded border-[#2A3950] bg-[#162032] accent-[#FF4D00] focus:ring-[#FF4D00] cursor-pointer"
+                      />
+                      <span className="text-xs text-[#94A3B8] leading-relaxed">
+                        I consent to <strong className="text-white">Yukti Advanced Systems Private Limited</strong> collecting and processing the details submitted in this form solely to respond to my inquiry, in accordance with the{' '}
+                        <a
+                          href="/privacy-policy"
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="text-[#FF4D00] underline hover:text-[#FF5722] transition-colors"
+                        >
+                          Privacy Policy
+                        </a>.
+                      </span>
+                    </label>
+                    {errors.consent && (
+                      <p className="text-[11px] font-mono text-red-400 mt-2">
+                        {errors.consent}
+                      </p>
+                    )}
+                  </div>
+
                   {/* Submit Button */}
                   <button
                     type="submit"
@@ -506,8 +553,8 @@ const Contact = ({ selectedSystem = '', onClearSelectedSystem }) => {
                   </button>
 
                   <div className="text-center pt-2">
-                    <span className="text-[11px] font-mono text-[#94A3B8]/70">
-                      All communications are strictly protected under non-disclosure protocols.
+                    <span className="text-[11px] font-mono text-[#94A3B8]/80 leading-relaxed inline-block">
+                      Note: Do not submit classified or export-controlled information through this web form. Mutual NDAs are executed prior to confidential technical briefings.
                     </span>
                   </div>
                 </form>

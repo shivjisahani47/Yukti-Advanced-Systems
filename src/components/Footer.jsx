@@ -47,39 +47,82 @@ const Footer = () => {
             </div>
           </div>
 
-          {/* Quick Navigation Links */}
-          <div className="lg:col-span-3 space-y-3">
-            <h4 className="font-tech text-sm font-bold uppercase tracking-wider text-white">
-              Navigation
-            </h4>
-            <ul className="space-y-2 text-xs font-tech uppercase tracking-wider">
-              {['Home', 'About', 'Systems', 'Capabilities', 'Contact'].map((item) => (
-                <li key={item}>
+          {/* Quick Navigation & Legal Links */}
+          <div className="lg:col-span-3 space-y-6">
+            <div className="space-y-3">
+              <h4 className="font-tech text-sm font-bold uppercase tracking-wider text-white">
+                Navigation
+              </h4>
+              <ul className="space-y-2 text-xs font-tech uppercase tracking-wider">
+                {['Home', 'About', 'Systems', 'Capabilities', 'Contact'].map((item) => (
+                  <li key={item}>
+                    <a
+                      href={`#${item.toLowerCase()}`}
+                      onClick={(e) => {
+                        e.preventDefault();
+                        scrollTo(`#${item.toLowerCase()}`);
+                      }}
+                      className="hover:text-[#FF4D00] transition-colors flex items-center gap-1.5"
+                    >
+                      <span className="text-[#FF4D00]">&rsaquo;</span>
+                      <span>{item}</span>
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            </div>
+
+            <div className="space-y-3 pt-2 border-t border-[#2A3950]/60">
+              <h4 className="font-tech text-sm font-bold uppercase tracking-wider text-white">
+                Legal
+              </h4>
+              <ul className="space-y-2 text-xs font-tech uppercase tracking-wider">
+                <li>
                   <a
-                    href={`#${item.toLowerCase()}`}
-                    onClick={(e) => {
-                      e.preventDefault();
-                      scrollTo(`#${item.toLowerCase()}`);
-                    }}
+                    href="/privacy-policy"
                     className="hover:text-[#FF4D00] transition-colors flex items-center gap-1.5"
                   >
                     <span className="text-[#FF4D00]">&rsaquo;</span>
-                    <span>{item}</span>
+                    <span>Privacy Policy</span>
                   </a>
                 </li>
-              ))}
-            </ul>
+                <li>
+                  <a
+                    href="/terms-of-use"
+                    className="hover:text-[#FF4D00] transition-colors flex items-center gap-1.5"
+                  >
+                    <span className="text-[#FF4D00]">&rsaquo;</span>
+                    <span>Terms of Use</span>
+                  </a>
+                </li>
+              </ul>
+            </div>
           </div>
 
-          {/* Mumbai HQ Contact Details */}
+          {/* Registered Office & Statutory Details (Companies Act, 2013) */}
           <div className="lg:col-span-4 space-y-3">
             <h4 className="font-tech text-sm font-bold uppercase tracking-wider text-white">
-              Mumbai Headquarters
+              Corporate &amp; Statutory Details
             </h4>
             <div className="space-y-2.5 text-xs font-mono">
-              <div className="flex items-start gap-2.5">
+              <div>
+                <span className="text-[#94A3B8]/80">Legal Name:</span>
+                <strong className="text-white block mt-0.5">
+                  Yukti Advanced Systems Private Limited
+                </strong>
+              </div>
+
+              <div>
+                <span className="text-[#94A3B8]/80">CIN:</span>
+                <span className="text-[#F8FAFC] ml-1">U30304MH2026PTC477581</span>
+              </div>
+
+              <div className="flex items-start gap-2.5 pt-1">
                 <IconMapPin className="w-4 h-4 text-[#FF4D00] shrink-0 mt-0.5" />
-                <span>Mumbai, Maharashtra, India</span>
+                <span>
+                  <strong className="text-white">Registered Office:</strong>{' '}
+                  17 ABDUL JABBAR J SHARMA, KURAR VILLAGE MALAD E OPP, Malad East, Malad East, Mumbai- 400097, Maharashtra, India
+                </span>
               </div>
 
               <div className="flex items-center gap-2.5">
@@ -101,10 +144,6 @@ const Footer = () => {
                   info@yuktiadvancedsystems.com
                 </a>
               </div>
-
-              <div className="pt-2 text-[11px] text-[#94A3B8]/80 font-mono">
-                OPERATIONAL STATUS: ACTIVE // MUMBAI HQ
-              </div>
             </div>
           </div>
 
@@ -112,11 +151,17 @@ const Footer = () => {
 
         {/* Bottom Legal & Copyright Bar */}
         <div className="pt-8 border-t border-[#2A3950]/80 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs font-mono">
-          <div>
-            &copy; 2026 Yukti Advanced Systems. All Rights Reserved.
+          <div className="text-center sm:text-left">
+            &copy; 2026 Yukti Advanced Systems Private Limited. All Rights Reserved.
           </div>
-          <div className="text-[11px] text-[#94A3B8]/70 text-center sm:text-right">
-            Sovereign Defense Technology &bull; Strategic Security Solutions
+          <div className="flex items-center gap-4 text-[11px] text-[#94A3B8]/80">
+            <a href="/privacy-policy" className="hover:text-[#FF4D00] transition-colors">
+              Privacy Policy
+            </a>
+            <span className="text-[#2A3950]">|</span>
+            <a href="/terms-of-use" className="hover:text-[#FF4D00] transition-colors">
+              Terms of Use
+            </a>
           </div>
         </div>
 

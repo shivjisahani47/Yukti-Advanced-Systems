@@ -312,7 +312,7 @@
         specs: [
           { label: "Architecture", value: "Runway-Independent Hybrid VTOL" },
           { label: "Mission Role", value: "Autonomous Heavy-Payload Logistics" },
-          { label: "Terrain Rating", value: "High-Altitude & Extreme Cold Certified" },
+          { label: "Target Terrain Rating", value: "High-Altitude & Extreme Cold Operations" },
           { label: "Delivery Profile", value: "Precision Cargo Release & Winch Handling" }
         ],
         highlights: [
@@ -378,8 +378,8 @@
       },
       {
         stat: "18,000 FT",
-        label: "High-Altitude Certified",
-        desc: "Tested for extreme cold, rarefied air, and violent turbulence in rugged high-altitude frontiers."
+        label: "Target Envelope",
+        desc: "Engineered for extreme cold, rarefied air, and rugged high-altitude frontiers."
       },
       {
         stat: "Edge-AI",
@@ -731,7 +731,8 @@
         email: '',
         phone: '',
         systemInterest: 'General Enquiry / Partnership',
-        message: ''
+        message: '',
+        consent: false
       });
       const [errors, setErrors] = useState({});
       const [submitted, setSubmitted] = useState(false);
@@ -783,8 +784,11 @@
       };
 
       const handleContactChange = (e) => {
-        const { name, value } = e.target;
-        setFormData((prev) => ({ ...prev, [name]: value }));
+        const { name, type, checked, value } = e.target;
+        setFormData((prev) => ({
+          ...prev,
+          [name]: type === 'checkbox' ? checked : value
+        }));
         if (errors[name]) {
           setErrors((prev) => ({ ...prev, [name]: '' }));
         }
@@ -801,6 +805,9 @@
         }
         if (!formData.message.trim()) {
           errs.message = 'Please specify your requirements or enquiry brief';
+        }
+        if (!formData.consent) {
+          errs.consent = 'Please confirm your DPDP consent before submitting this enquiry';
         }
         setErrors(errs);
 
@@ -856,7 +863,8 @@
           email: '',
           phone: '',
           systemInterest: 'General Enquiry / Partnership',
-          message: ''
+          message: '',
+          consent: false
         });
         setErrors({});
         setSubmitError('');
@@ -1182,7 +1190,7 @@
                     </div>
 
                     <div className="mt-6 pt-4 border-t border-[#2A3950] flex items-center justify-between text-[10px] font-mono text-[#94A3B8]">
-                      <span>INSPECTION: VERIFIED</span>
+                      <span>STATUS: INDIGENOUS R&amp;D</span>
                       <span className="text-emerald-400">R&amp;D STATUS: ACTIVE</span>
                     </div>
                   </div>
@@ -1476,7 +1484,7 @@
                       </p>
 
                       <div className="pt-4 border-t border-[#2A3950] flex items-center text-xs font-mono text-[#94A3B8]">
-                        <span>SYSTEM READINESS: TRL 6-7</span>
+                        <span>DEVELOPMENT STAGE: ACTIVE R&amp;D &amp; SUBSYSTEM DESIGN</span>
                       </div>
                     </div>
                   );
@@ -1503,6 +1511,104 @@
                   <span>Partner With Yukti</span>
                   <IconArrowRight className="w-4 h-4" />
                 </button>
+              </div>
+
+            </div>
+          </section>
+
+          {/* ========================================================
+              LEADERSHIP & CORPORATE CREDENTIALS SECTION
+          ======================================================== */}
+          <section
+            id="leadership"
+            className="relative py-24 bg-[#0B1221] text-[#F8FAFC] border-t border-[#2A3950]/60 overflow-hidden"
+          >
+            <div className="absolute inset-0 bg-tech-grid opacity-15 pointer-events-none" />
+            <div className="absolute top-1/2 left-1/4 -translate-y-1/2 w-96 h-96 bg-[#FF4D00]/5 rounded-full blur-[140px] pointer-events-none" />
+
+            <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+
+              <div className="text-center max-w-3xl mx-auto mb-14">
+                <div className="inline-flex items-center gap-2 px-3 py-1 rounded bg-[#162032] border border-[#2A3950] text-[#FF4D00] text-xs font-mono font-bold uppercase tracking-widest mb-4">
+                  <span className="w-1.5 h-1.5 rounded-full bg-[#FF4D00]" />
+                  LEADERSHIP &amp; CORPORATE CREDENTIALS
+                </div>
+                <h2 className="font-tech text-3xl sm:text-4xl md:text-5xl font-extrabold uppercase tracking-tight text-white mb-4">
+                  FOUNDING <span className="text-[#FF4D00]">LEADERSHIP</span>
+                </h2>
+                <p className="text-base sm:text-lg text-[#94A3B8] leading-relaxed">
+                  Backed by independent defense R&amp;D and formal corporate incorporation under Indian statutory frameworks.
+                </p>
+              </div>
+
+              {/* Leadership Card */}
+              <div className="max-w-3xl mx-auto mb-12">
+                <div className="bg-[#162032] border border-[#2A3950] rounded-xl p-8 sm:p-10 relative overflow-hidden group hover:border-[#FF4D00]/60 transition-all duration-300 shadow-2xl">
+                  <div className="absolute top-2.5 left-2.5 w-3.5 h-3.5 border-t-2 border-l-2 border-[#FF4D00]" />
+                  <div className="absolute top-2.5 right-2.5 w-3.5 h-3.5 border-t-2 border-r-2 border-[#FF4D00]" />
+                  <div className="absolute bottom-2.5 left-2.5 w-3.5 h-3.5 border-b-2 border-l-2 border-[#FF4D00]" />
+                  <div className="absolute bottom-2.5 right-2.5 w-3.5 h-3.5 border-b-2 border-r-2 border-[#FF4D00]" />
+
+                  <div className="flex flex-col sm:flex-row items-center sm:items-start gap-6 sm:gap-8">
+                    <div className="w-20 h-20 sm:w-24 sm:h-24 rounded-xl bg-[#0B1221] border border-[#FF4D00]/50 flex items-center justify-center shrink-0 shadow-[0_0_25px_rgba(255,77,0,0.2)]">
+                      <span className="font-tech text-2xl sm:text-3xl font-extrabold text-[#FF4D00] tracking-wider">
+                        SS
+                      </span>
+                    </div>
+
+                    <div className="flex-1 text-center sm:text-left">
+                      <div className="inline-flex items-center gap-2 px-2.5 py-0.5 rounded bg-[#0B1221] border border-[#2A3950] text-[11px] font-mono uppercase tracking-widest text-[#FF4D00] mb-2">
+                        <IconShield className="w-3.5 h-3.5" />
+                        <span>Founder &amp; Director</span>
+                      </div>
+                      <h3 className="font-tech text-2xl sm:text-3xl font-extrabold uppercase text-white tracking-wide mb-3">
+                        Shivji Sahani
+                      </h3>
+                      <p className="text-sm sm:text-base text-[#94A3B8] leading-relaxed mb-6 font-sans">
+                        B.Sc. in Chemistry &amp; Physics with 2.5+ years of independent R&amp;D in unmanned aerial systems, propulsion, directed-energy countermeasures, and Edge-AI avionics.
+                      </p>
+
+                      <a
+                        href="https://www.linkedin.com/in/shivji-sahani-32221b2b8/"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="inline-flex items-center gap-2.5 px-5 py-2.5 rounded bg-[#FF4D00]/15 hover:bg-[#FF4D00] text-[#FF4D00] hover:text-[#0B1221] border border-[#FF4D00]/50 hover:border-[#FF4D00] font-tech font-bold text-xs uppercase tracking-[0.14em] transition-all duration-300"
+                      >
+                        <svg className="w-4 h-4 fill-current" viewBox="0 0 24 24" aria-hidden="true">
+                          <path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z" />
+                        </svg>
+                        <span>LinkedIn Profile</span>
+                        <IconArrowRight className="w-3.5 h-3.5" />
+                      </a>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              {/* Corporate Credentials Strip */}
+              <div className="grid grid-cols-1 md:grid-cols-3 gap-4 max-w-5xl mx-auto">
+                {[
+                  { label: 'MCA Incorporated Private Limited', sub: 'CIN: U30304MH2026PTC477581' },
+                  { label: 'Udyam MSME Registered', sub: 'Government of India Enterprise' },
+                  { label: 'Indigenous Make-in-India R&D', sub: 'Sovereign Defense Innovation' }
+                ].map((cred, idx) => (
+                  <div
+                    key={idx}
+                    className="bg-[#162032]/80 border border-[#2A3950] rounded-lg px-5 py-4 flex items-center gap-3.5 hover:border-[#FF4D00]/50 transition-all duration-300"
+                  >
+                    <div className="p-2 rounded bg-[#0B1221] border border-[#FF4D00]/40 text-[#FF4D00] shrink-0">
+                      <IconCheckCircle className="w-5 h-5" />
+                    </div>
+                    <div className="min-w-0">
+                      <div className="font-tech text-sm font-bold uppercase text-white tracking-wide leading-snug">
+                        {cred.label}
+                      </div>
+                      <div className="text-[11px] font-mono text-[#94A3B8] mt-0.5 truncate">
+                        {cred.sub}
+                      </div>
+                    </div>
+                  </div>
+                ))}
               </div>
 
             </div>
@@ -1775,6 +1881,9 @@
                               {systemsData.map((s) => (
                                 <option key={s.id} value={s.title}>{s.title}</option>
                               ))}
+                              <option value="Co-Development / Subsystem Partnership">Co-Development / Subsystem Partnership</option>
+                              <option value="Government / iDEX / Field Trials">Government / iDEX / Field Trials</option>
+                              <option value="Investor Relations">Investor Relations</option>
                             </select>
                             <div className="pointer-events-none absolute inset-y-0 right-0 flex items-center px-4 text-[#94A3B8]">
                               <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -1804,6 +1913,40 @@
                           )}
                         </div>
 
+                        {/* DPDP Act, 2023 Consent Notice & Checkbox */}
+                        <div className={`p-4 rounded-lg bg-[#0B1221] border transition-colors ${
+                          errors.consent ? 'border-red-500' : 'border-[#2A3950]'
+                        }`}>
+                          <div className="text-[10px] font-mono uppercase tracking-widest text-[#FF4D00] font-bold mb-2">
+                            DPDP ACT, 2023 CONSENT NOTICE
+                          </div>
+                          <label htmlFor="dpdpConsent" className="flex items-start gap-3 cursor-pointer">
+                            <input
+                              type="checkbox"
+                              id="dpdpConsent"
+                              name="consent"
+                              checked={formData.consent}
+                              onChange={handleContactChange}
+                              required
+                              className="mt-1 h-4 w-4 shrink-0 rounded border-[#2A3950] bg-[#162032] accent-[#FF4D00] focus:ring-[#FF4D00] cursor-pointer"
+                            />
+                            <span className="text-xs text-[#94A3B8] leading-relaxed">
+                              I consent to <strong className="text-white">Yukti Advanced Systems Private Limited</strong> collecting and processing the details submitted in this form solely to respond to my inquiry, in accordance with the{' '}
+                              <a
+                                href="/privacy-policy"
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                className="text-[#FF4D00] underline hover:text-[#FF5722] transition-colors"
+                              >
+                                Privacy Policy
+                              </a>.
+                            </span>
+                          </label>
+                          {errors.consent && (
+                            <p className="text-[11px] font-mono text-red-400 mt-2">{errors.consent}</p>
+                          )}
+                        </div>
+
                         <button
                           type="submit"
                           disabled={isSubmitting}
@@ -1825,8 +1968,8 @@
                         </button>
 
                         <div className="text-center pt-2">
-                          <span className="text-[11px] font-mono text-[#94A3B8]/70">
-                            All communications are strictly protected under non-disclosure protocols.
+                          <span className="text-[11px] font-mono text-[#94A3B8]/80 leading-relaxed inline-block">
+                            Note: Do not submit classified or export-controlled information through this web form. Mutual NDAs are executed prior to confidential technical briefings.
                           </span>
                         </div>
                       </form>
@@ -1879,36 +2022,79 @@
                   </div>
                 </div>
 
-                {/* Quick Navigation Links */}
-                <div className="lg:col-span-3 space-y-3">
-                  <h4 className="font-tech text-sm font-bold uppercase tracking-wider text-white">
-                    Navigation
-                  </h4>
-                  <ul className="space-y-2 text-xs font-tech uppercase tracking-wider">
-                    {['Home', 'About', 'Systems', 'Capabilities', 'Contact'].map((item) => (
-                      <li key={item}>
+                {/* Quick Navigation & Legal Links */}
+                <div className="lg:col-span-3 space-y-6">
+                  <div className="space-y-3">
+                    <h4 className="font-tech text-sm font-bold uppercase tracking-wider text-white">
+                      Navigation
+                    </h4>
+                    <ul className="space-y-2 text-xs font-tech uppercase tracking-wider">
+                      {['Home', 'About', 'Systems', 'Capabilities', 'Contact'].map((item) => (
+                        <li key={item}>
+                          <a
+                            href={`#${item.toLowerCase()}`}
+                            onClick={(e) => { e.preventDefault(); scrollTo(item.toLowerCase()); }}
+                            className="hover:text-[#FF4D00] transition-colors flex items-center gap-1.5"
+                          >
+                            <span className="text-[#FF4D00]">&rsaquo;</span>
+                            <span>{item}</span>
+                          </a>
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+
+                  <div className="space-y-3 pt-2 border-t border-[#2A3950]/60">
+                    <h4 className="font-tech text-sm font-bold uppercase tracking-wider text-white">
+                      Legal
+                    </h4>
+                    <ul className="space-y-2 text-xs font-tech uppercase tracking-wider">
+                      <li>
                         <a
-                          href={`#${item.toLowerCase()}`}
-                          onClick={(e) => { e.preventDefault(); scrollTo(item.toLowerCase()); }}
+                          href="/privacy-policy"
                           className="hover:text-[#FF4D00] transition-colors flex items-center gap-1.5"
                         >
                           <span className="text-[#FF4D00]">&rsaquo;</span>
-                          <span>{item}</span>
+                          <span>Privacy Policy</span>
                         </a>
                       </li>
-                    ))}
-                  </ul>
+                      <li>
+                        <a
+                          href="/terms-of-use"
+                          className="hover:text-[#FF4D00] transition-colors flex items-center gap-1.5"
+                        >
+                          <span className="text-[#FF4D00]">&rsaquo;</span>
+                          <span>Terms of Use</span>
+                        </a>
+                      </li>
+                    </ul>
+                  </div>
                 </div>
 
-                {/* Mumbai HQ Contact Details */}
+                {/* Registered Office & Statutory Details (Companies Act, 2013) */}
                 <div className="lg:col-span-4 space-y-3">
                   <h4 className="font-tech text-sm font-bold uppercase tracking-wider text-white">
-                    Mumbai Headquarters
+                    Corporate &amp; Statutory Details
                   </h4>
                   <div className="space-y-2.5 text-xs font-mono">
-                    <div className="flex items-start gap-2.5">
+                    <div>
+                      <span className="text-[#94A3B8]/80">Legal Name:</span>
+                      <strong className="text-white block mt-0.5">
+                        Yukti Advanced Systems Private Limited
+                      </strong>
+                    </div>
+
+                    <div>
+                      <span className="text-[#94A3B8]/80">CIN:</span>
+                      <span className="text-[#F8FAFC] ml-1">U30304MH2026PTC477581</span>
+                    </div>
+
+                    <div className="flex items-start gap-2.5 pt-1">
                       <IconMapPin className="w-4 h-4 text-[#FF4D00] shrink-0 mt-0.5" />
-                      <span>Mumbai, Maharashtra, India</span>
+                      <span>
+                        <strong className="text-white">Registered Office:</strong>{' '}
+                        17 ABDUL JABBAR J SHARMA, KURAR VILLAGE MALAD E OPP, Malad East, Malad East, Mumbai- 400097, Maharashtra, India
+                      </span>
                     </div>
 
                     <div className="flex items-center gap-2.5">
@@ -1924,22 +2110,24 @@
                         info@yuktiadvancedsystems.com
                       </a>
                     </div>
-
-                    <div className="pt-2 text-[11px] text-[#94A3B8]/80 font-mono">
-                      OPERATIONAL STATUS: ACTIVE // MUMBAI HQ
-                    </div>
                   </div>
                 </div>
 
               </div>
 
-              {/* Bottom Copyright */}
+              {/* Bottom Legal & Copyright Bar */}
               <div className="pt-8 border-t border-[#2A3950]/80 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs font-mono">
-                <div>
-                  &copy; 2026 Yukti Advanced Systems. All Rights Reserved.
+                <div className="text-center sm:text-left">
+                  &copy; 2026 Yukti Advanced Systems Private Limited. All Rights Reserved.
                 </div>
-                <div className="text-[11px] text-[#94A3B8]/70 text-center sm:text-right">
-                  Sovereign Defense Technology &bull; Strategic Security Solutions
+                <div className="flex items-center gap-4 text-[11px] text-[#94A3B8]/80">
+                  <a href="/privacy-policy" className="hover:text-[#FF4D00] transition-colors">
+                    Privacy Policy
+                  </a>
+                  <span className="text-[#2A3950]">|</span>
+                  <a href="/terms-of-use" className="hover:text-[#FF4D00] transition-colors">
+                    Terms of Use
+                  </a>
                 </div>
               </div>
 

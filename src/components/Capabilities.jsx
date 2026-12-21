@@ -64,7 +64,7 @@ const Capabilities = ({ onEnquire }) => {
 
                 {/* Sub-features bar */}
                 <div className="pt-4 border-t border-[#2A3950] flex items-center text-xs font-mono text-[#94A3B8]">
-                  <span>SYSTEM READINESS: TRL 6-7</span>
+                  <span>DEVELOPMENT STAGE: ACTIVE R&amp;D &amp; SUBSYSTEM DESIGN</span>
                 </div>
               </div>
             );
